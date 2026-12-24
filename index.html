@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REZAWEB — Jasa Pembuatan Website UMKM & Bisnis Modern</title>
+  <meta name="description" content="Jasa pembuatan website katalog, landing page, company profile, dan sistem custom yang rapi, cepat, dan terintegrasi WhatsApp tanpa potongan komisi aplikasi." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            slateDark: '#0F172A',
+            indigoDeep: '#1E1B4B',
+            indigoBrand: '#312E81',
+            indigoAccent: '#4338CA',
+            amberCta: '#F59E0B',
+            amberHover: '#D97706',
+            emeraldOk: '#10B981',
+            waGreen: '#25D366',
+          },
+          boxShadow: {
+            'soft': '0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.03)',
+            'card': '0 10px 30px -5px rgba(15, 23, 42, 0.07), 0 4px 12px -2px rgba(15, 23, 42, 0.04)',
+            'glow': '0 20px 45px -10px rgba(49, 46, 129, 0.35)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base styling & typography */
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: #0F172A;
+      background-color: #FFFFFF;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+      letter-spacing: -0.025em;
+    }
+
+    /* Hero subtle dot grid background */
+    .hero-pattern {
+      background-color: #F8FAFC;
+      background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Scroll reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Floating animation for hero mockup badges */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+    .animate-float-delayed {
+      animation: floatSlow 5.2s ease-in-out 1.2s infinite;
+    }
+
+    /* Pulse ring for WhatsApp button */
+    @keyframes waPulse {
+      0% { transform: scale(1); opacity: 0.7; }
+      70% { transform: scale(1.45); opacity: 0; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+    .wa-pulse::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background-color: #25D366;
+      z-index: -1;
+      animation: waPulse 2.2s infinite;
+    }
+
+    /* Accordion smooth transition */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s ease;
+    }
+    .accordion-item.open .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .accordion-icon {
+      transition: transform 0.3s ease;
+    }
+    .accordion-item.open .accordion-icon {
+      transform: rotate(180deg);
+    }
+
+    /* Glass navbar scrolled state */
+    .nav-scrolled {
+      background-color: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-slate-900">
+
+  <!-- =========================================================
+       STICKY GLASS HEADER / NAVIGASI ATAS
+  ========================================================== -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Logo Kiri -->
+        <a href="#beranda" class="flex items-center gap-2.5 group focus:outline-none">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigoBrand to-indigoAccent flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+            <!-- Minimalist Code SVG Icon -->
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-3 3 3 3m8-6l3 3-3 3M13.5 6l-3 12" />
+            </svg>
+          </div>
+          <span class="font-display font-extrabold text-xl tracking-tight text-slateDark brand-name">REZAWEB</span>
+        </a>
+
+        <!-- Menu Desktop Kanan -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600">
+          <a href="#beranda" class="hover:text-indigoAccent transition-colors">Beranda</a>
+          <a href="#teknologi" class="hover:text-indigoAccent transition-colors">Teknologi</a>
+          <a href="#keunggulan" class="hover:text-indigoAccent transition-colors">Keunggulan</a>
+          <a href="#pricelist" class="hover:text-indigoAccent transition-colors">Pricelist</a>
+          <a href="#alur-order" class="hover:text-indigoAccent transition-colors">Alur Order</a>
+          <a href="#portofolio" class="hover:text-indigoAccent transition-colors">Portofolio</a>
+          <a href="#testimoni" class="hover:text-indigoAccent transition-colors">Testimoni</a>
+          <a href="#faq" class="hover:text-indigoAccent transition-colors">FAQ</a>
+          <a href="#" data-wa-msg="Halo REZAWEB, saya ingin konsultasi pembuatan website." class="wa-link inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amberCta hover:bg-amberHover text-slateDark font-semibold shadow-sm hover:shadow transition-all">
+            <span>Konsultasi WA</span>
+          </a>
+        </nav>
+
+        <!-- Tombol Hamburger Mobile -->
+        <div class="flex items-center gap-2 lg:hidden">
+          <a href="#" data-wa-msg="Halo REZAWEB, saya ingin konsultasi pembuatan website." class="wa-link px-3 py-1.5 rounded-lg bg-amberCta text-slateDark text-xs font-bold">
+            WA
+          </a>
+          <button id="mobile-menu-btn" aria-label="Buka Menu" class="p-2 rounded-xl border border-slate-200 bg-white/90 text-slateDark hover:bg-slate-100 transition-colors">
+            <svg id="icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dropdown Mobile Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white/95 backdrop-blur-lg border-b border-slate-200 shadow-lg">
+      <div class="px-4 py-4 space-y-2 text-sm font-medium text-slate-700">
+        <a href="#beranda" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-slate-100">Beranda</a>
+        <a href="#teknologi" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-slate-100">Teknologi</a>
+        <a href="#keunggulan" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-slate-100">Keunggulan</a>
+        <a href="#pricelist" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-slate-100">Pricelist</a>
+        <a href="#alur-order" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-slate-100">Alur Order</a>
+        <a href="#portofolio" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-slate-100">Portofolio</a>
+        <a href="#testimoni" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-slate-100">Testimoni</a>
+        <a href="#faq" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-slate-100">FAQ</a>
+        <div class="pt-2">
+          <a href="#" data-wa-msg="Halo REZAWEB, saya ingin konsultasi pembuatan website." class="wa-link block w-full text-center px-4 py-2.5 rounded-xl bg-amberCta hover:bg-amberHover text-slateDark font-bold">
+            Konsultasi Gratis via WA
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         HERO SECTION (BERANDA) — 2 KOLOM
+    ========================================================== -->
+    <section id="beranda" class="relative hero-pattern pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden">
+      <!-- Soft Ambient Blur Orbs -->
+      <div class="absolute top-16 -left-24 w-72 h-72 bg-indigo-200/40 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-0 -right-24 w-80 h-80 bg-amber-200/35 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+          <!-- Kolom Kiri: Copywriting -->
+          <div class="lg:col-span-6 text-left">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-indigo-100 shadow-sm text-xs font-semibold text-indigoBrand mb-6">
+              <span>🚀 Solusi Website UMKM & Bisnis Lokal</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold text-slateDark leading-[1.16] mb-5">
+              Website Katalog & Order WA yang Rapi—<span class="bg-gradient-to-r from-indigoBrand to-indigoAccent bg-clip-text text-transparent">Tanpa Potongan Komisi Aplikasi</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-8 max-w-xl">
+              Membantu bisnis lokal, UMKM, hingga perusahaan tampil profesional dengan biaya infrastruktur masuk akal—mulai dari GitHub Pages statis hingga sistem custom.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row gap-3.5 mb-8">
+              <a href="#" data-wa-msg="Halo REZAWEB, saya ingin konsultasi gratis untuk pembuatan website." class="wa-link inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-amberCta hover:bg-amberHover text-slateDark font-bold shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                </svg>
+                <span>Konsultasi Gratis via WA</span>
+              </a>
+              <a href="#pricelist" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slateDark font-semibold border border-slate-300 shadow-sm transition-all">
+                <span>Lihat Paket Harga</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </a>
+            </div>
+
+            <!-- 3 Trust Badges -->
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium text-slate-600">
+              <div class="flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-emeraldOk" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span>Scope Jelas</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-emeraldOk" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span>Responsif HP</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-emeraldOk" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span>Siap Pakai</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Pure CSS Interactive Mockup -->
+          <div class="lg:col-span-6 relative flex justify-center lg:justify-end">
+            <div class="relative w-full max-w-[460px]">
+              <!-- Main Code / Browser Glass Card -->
+              <div class="rounded-2xl bg-slateDark text-slate-100 p-4 sm:p-5 shadow-glow border border-slate-700/80">
+                <!-- Window Dots -->
+                <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-700/70">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                    <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                    <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                  </div>
+                  <div class="px-3 py-0.5 rounded-md bg-slate-800 text-[11px] font-mono text-slate-400">
+                    toko-anda.my.id
+                  </div>
+                  <div class="w-4"></div>
+                </div>
+
+                <!-- Code Snippet Preview -->
+                <div class="font-mono text-xs sm:text-[13px] leading-relaxed space-y-1.5 mb-5">
+                  <p><span class="text-indigo-400">const</span> <span class="text-amber-300">orderWA</span> = <span class="text-emerald-300">(produk)</span> =&gt; {</p>
+                  <p class="pl-4"><span class="text-slate-400">// Format pesan otomatis rapi</span></p>
+                  <p class="pl-4"><span class="text-indigo-400">return</span> <span class="text-emerald-300">`Halo Admin, pesan:</span></p>
+                  <p class="pl-6"><span class="text-emerald-300">${produk.nama} • ${produk.harga}`</span>;</p>
+                  <p>};</p>
+                </div>
+
+                <!-- Mini Mobile Catalog Preview inside Card -->
+                <div class="rounded-xl bg-white text-slateDark p-3.5 shadow-inner">
+                  <div class="flex items-center justify-between mb-2.5">
+                    <span class="text-xs font-bold text-slateDark">Katalog Menu Hari Ini</span>
+                    <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold">Buka • 08.00–21.00</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2.5">
+                    <div class="rounded-lg bg-slate-50 border border-slate-200 p-2">
+                      <div class="h-12 rounded-md bg-gradient-to-br from-amber-100 to-orange-200 flex items-center justify-center text-lg mb-1.5">☕</div>
+                      <p class="text-[11px] font-bold leading-tight">Kopi Susu Gula Aren</p>
+                      <p class="text-[10px] font-semibold text-indigoAccent mt-0.5">Rp 18.000</p>
+                    </div>
+                    <div class="rounded-lg bg-slate-50 border border-slate-200 p-2">
+                      <div class="h-12 rounded-md bg-gradient-to-br from-indigo-100 to-blue-200 flex items-center justify-center text-lg mb-1.5">🥐</div>
+                      <p class="text-[11px] font-bold leading-tight">Croissant Butter</p>
+                      <p class="text-[10px] font-semibold text-indigoAccent mt-0.5">Rp 22.000</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Floating Badge: SEO Score 98/100 -->
+              <div class="animate-float hidden sm:flex absolute -top-5 -right-4 bg-white/95 backdrop-blur-md border border-slate-200 rounded-2xl p-3 shadow-card items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-emerald-50 border-2 border-emeraldOk flex items-center justify-center text-emerald-700 font-extrabold text-xs">
+                  98
+                </div>
+                <div>
+                  <p class="text-[11px] font-bold text-slateDark leading-none">SEO & Speed Score</p>
+                  <p class="text-[10px] text-slate-500 mt-1">Struktur ringan & rapi</p>
+                </div>
+              </div>
+
+              <!-- Floating Badge: WhatsApp Notification -->
+              <div class="animate-float-delayed mt-4 sm:mt-0 sm:absolute -bottom-6 -left-6 bg-white/95 backdrop-blur-md border border-emerald-200 rounded-2xl p-3.5 shadow-card flex items-start gap-3 max-w-[280px]">
+                <div class="w-8 h-8 rounded-full bg-waGreen flex items-center justify-center text-white shrink-0 shadow-sm">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771z"/>
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-[11px] font-bold text-slateDark">Order Baru Masuk WA!</p>
+                  <p class="text-[10px] text-slate-600 mt-0.5 leading-snug">2x Kopi Susu + Patokan: Depan Masjid Al-Ikhlas</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TECH STACK SECTION
+    ========================================================== -->
+    <section id="teknologi" class="py-16 md:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slateDark">Teknologi yang Kami Gunakan</h2>
+          <div class="w-20 h-1.5 mx-auto mt-3.5 rounded-full bg-gradient-to-r from-indigoBrand via-indigoAccent to-amberCta"></div>
+          <p class="text-slate-600 mt-4 text-sm sm:text-base">Pemilihan teknologi disesuaikan dengan kebutuhan dan anggaran bisnis Anda—tanpa memaksa fitur mahal yang belum diperlukan.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- 1. Web Development -->
+          <div class="reveal rounded-2xl border border-slate-200 bg-white p-6 shadow-soft hover:shadow-card hover:-translate-y-1 transition-all duration-300">
+            <div class="flex items-center gap-3.5 mb-4">
+              <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigoAccent flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold text-slateDark">Web Development (Website & Backend)</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">HTML</span>
+              <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">CSS</span>
+              <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">JavaScript</span>
+              <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">TypeScript</span>
+              <span class="px-3 py-1 rounded-lg bg-indigo-50 text-indigoBrand text-xs font-semibold">PHP</span>
+              <span class="px-3 py-1 rounded-lg bg-indigo-50 text-indigoBrand text-xs font-semibold">Laravel</span>
+              <span class="px-3 py-1 rounded-lg bg-indigo-50 text-indigoBrand text-xs font-semibold">CodeIgniter 3/4</span>
+              <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">WordPress</span>
+            </div>
+          </div>
+
+          <!-- 2. Framework & Libraries -->
+          <div class="reveal rounded-2xl border border-slate-200 bg-white p-6 shadow-soft hover:shadow-card hover:-translate-y-1 transition-all duration-300">
+            <div class="flex items-center gap-3.5 mb-4">
+              <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold text-slateDark">Framework & Libraries</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">Bootstrap</span>
+              <span class="px-3 py-1 rounded-lg bg-amber-50 text-amber-800 text-xs font-semibold">Tailwind CSS</span>
+              <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">React.js</span>
+              <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">Vue.js</span>
+              <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">Nuxt.js</span>
+              <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">Node.js</span>
+              <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">Express.js</span>
+            </div>
+          </div>
+
+          <!-- 3. Mobile Development -->
+          <div class="reveal rounded-2xl border border-slate-200 bg-white p-6 shadow-soft hover:shadow-card hover:-translate-y-1 transition-all duration-300">
+            <div class="flex items-center gap-3.5 mb-4">
+              <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emeraldOk flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold text-slateDark">Mobile Development</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">Dart</span>
+              <span class="px-3 py-1 rounded-lg bg-emerald-50 text-emerald-800 text-xs font-semibold">Flutter</span>
+              <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">Kotlin</span>
+              <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">Java</span>
+              <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">React Native</span>
+              <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">Android Studio</span>
+            </div>
+          </div>
+
+          <!-- 4. Database & Deployment -->
+          <div class="reveal rounded-2xl border border-slate-200 bg-white p-6 shadow-soft hover:shadow-card hover:-translate-y-1 transition-all duration-300">
+            <div class="flex items-center gap-3.5 mb-4">
+              <div class="w-11 h-11 rounded-xl bg-slate-100 text-slateDark flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" />
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold text-slateDark">Database & Deployment</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">MySQL</span>
+              <span class="px-3 py-1 rounded-lg bg-indigo-50 text-indigoBrand text-xs font-semibold">GitHub Pages</span>
+              <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">Domain Kustom</span>
+              <span class="px-3 py-1 rounded-lg bg-emerald-50 text-emerald-800 text-xs font-semibold">SSL</span>
+              <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">cPanel/VPS</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Catatan Stack Statis vs Custom -->
+        <div class="reveal mt-8 rounded-2xl bg-slate-50 border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-3 text-sm text-slate-700">
+          <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-indigoBrand text-white text-xs font-bold shrink-0">Info Stack</span>
+          <p>
+            <strong>Paket Statis (Hemat):</strong> Menggunakan HTML/CSS/JS/Tailwind + deploy <strong>GitHub Pages</strong> (tanpa biaya hosting bulanan).
+            <strong>Custom Backend:</strong> Menggunakan PHP/Laravel/Node.js &amp; MySQL yang memerlukan <strong>hosting/cPanel atau VPS</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         KEUNGGULAN ("KENAPA MEMILIH KAMI")
+    ========================================================== -->
+    <section id="keunggulan" class="py-16 md:py-24 bg-[#F8FAFC]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slateDark">Kenapa Memilih Kami</h2>
+          <div class="w-20 h-1.5 mx-auto mt-3.5 rounded-full bg-gradient-to-r from-indigoBrand via-indigoAccent to-amberCta"></div>
+          <p class="text-slate-600 mt-4 text-sm sm:text-base">Dirancang untuk pemilik usaha yang ingin hasil rapi, proses komunikasi jelas, dan siap langsung dipakai jualan.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Card 1 (Highlight Gradient) -->
+          <div class="reveal rounded-2xl bg-gradient-to-br from-indigoDeep to-indigoBrand text-white p-6 shadow-glow">
+            <div class="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center mb-4">
+              <svg class="w-6 h-6 text-amberCta" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold mb-2">Desain Modern & Mobile-First</h3>
+            <p class="text-indigo-100 text-sm leading-relaxed">Tampilan bersih setara agensi digital, nyaman dibaca di layar HP pelanggan maupun desktop tanpa scroll menyamping.</p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="reveal rounded-2xl bg-white border border-slate-200 p-6 shadow-soft hover:shadow-card transition-all">
+            <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emeraldOk flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-slateDark mb-2">Struktur SEO Dasar</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">Heading rapi, meta tag deskripsi, kecepatan muat ringan, dan mudah diindeks oleh mesin pencari Google.</p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="reveal rounded-2xl bg-white border border-slate-200 p-6 shadow-soft hover:shadow-card transition-all">
+            <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-slateDark mb-2">Transparansi Biaya & Scope</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">Tidak ada biaya tersembunyi. Fitur, estimasi waktu, dan batas revisi disepakati di awal sebelum pengerjaan.</p>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="reveal rounded-2xl bg-white border border-slate-200 p-6 shadow-soft hover:shadow-card transition-all">
+            <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigoAccent flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-slateDark mb-2">Alur Order Praktis ke WA</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">Ringkasan pesanan otomatis terformat rapi ke WhatsApp admin lengkap dengan alamat dan patokan rumah pembeli.</p>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="reveal rounded-2xl bg-white border border-slate-200 p-6 shadow-soft hover:shadow-card transition-all">
+            <div class="w-11 h-11 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-slateDark mb-2">Pengerjaan Terjadwal</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">Estimasi hari kerja realistis (3–14 hari sesuai paket) dengan update progres yang mudah dipantau.</p>
+          </div>
+
+          <!-- Card 6 -->
+          <div class="reveal rounded-2xl bg-white border border-slate-200 p-6 shadow-soft hover:shadow-card transition-all">
+            <div class="w-11 h-11 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-slateDark mb-2">Support & Serah Terima Rapi</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">Aset source code, link live, dan panduan penggunaan sederhana diserahkan rapi setelah proyek selesai.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PRICELIST WEBSITE (FILTER TAB INTERAKTIF)
+    ========================================================== -->
+    <section id="pricelist" class="py-16 md:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slateDark">Paket & Pricelist Website</h2>
+          <div class="w-20 h-1.5 mx-auto mt-3.5 rounded-full bg-gradient-to-r from-indigoBrand via-indigoAccent to-amberCta"></div>
+          <p class="text-slate-600 mt-4 text-sm sm:text-base">Pilih paket sesuai tahap bisnis Anda. Semua tombol langsung terhubung ke WhatsApp dengan pesan otomatis.</p>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="flex flex-wrap justify-center gap-2 mb-10 reveal" id="pricing-filters">
+          <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-sm font-semibold bg-indigoBrand text-white shadow-sm transition-all">
+            Semua Paket
+          </button>
+          <button data-filter="umkm" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+            UMKM &amp; Statis
+          </button>
+          <button data-filter="bisnis" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+            Bisnis &amp; Custom
+          </button>
+          <button data-filter="addon" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+            Add-On &amp; Revisi
+          </button>
+        </div>
+
+        <!-- Grid Kartu Pricelist -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="pricing-grid">
+          <!-- 1. Website Pribadi / Portofolio -->
+          <div data-category="umkm" class="pricing-card flex flex-col rounded-2xl bg-white border border-slate-200 p-6 shadow-soft hover:shadow-card transition-all">
+            <div class="mb-4">
+              <span class="inline-block px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs font-semibold mb-3">UMKM & Statis</span>
+              <h3 class="text-xl font-bold text-slateDark">Website Pribadi / Portofolio</h3>
+              <p class="text-xs text-slate-500 mt-1">Cocok untuk freelancer, kreator, atau pencari kerja.</p>
+            </div>
+            <div class="mb-5">
+              <p class="text-xs text-slate-500">Mulai dari</p>
+              <p class="text-3xl font-extrabold text-slateDark font-display">Rp 900.000</p>
+            </div>
+            <ul class="space-y-2.5 text-sm text-slate-600 mb-6 flex-1">
+              <li class="flex items-start gap-2"><svg class="w-4 h-4 text-emeraldOk mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg><span>1 halaman responsif modern</span></li>
+              <li class="flex items-start gap-2"><svg class="w-4 h-4 text-emeraldOk mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg><span>Studi kasus proyek rapi &amp; link demo/GitHub</span></li>
+              <li class="flex items-start gap-2"><svg class="w-4 h-4 text-emeraldOk mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg><span>Hosting GitHub Pages gratis &amp; SSL gratis</span></li>
+              <li class="flex items-start gap-2"><svg class="w-4 h-4 text-amber-500 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z" clip-rule="evenodd"/></svg><span>Domain kustom (opsional/terpisah)</span></li>
+              <li class="flex items-start gap-2"><svg class="w-4 h-4 text-emeraldOk mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg><span>Estimasi 3–5 hari kerja</span></li>
+            </ul>
+            <a href="#" data-wa-msg="Halo REZAWEB, saya tertarik dengan paket *Website Pribadi / Portofolio (Mulai dari Rp 900.000)*. Boleh minta info lanjut?" class="wa-link w-full text-center py-3 rounded-xl bg-amberCta hover:bg-amberHover text-slateDark font-bold shadow-sm transition-all">
+              Pilih Paket via WA
+            </a>
+          </div>
+
+          <!-- 2. Landing Page / Sales Page -->
+          <div data-category="umkm" class="pricing-card flex flex-col rounded-2xl bg-white border border-slate-200 p-6 shadow-soft hover:shadow-card transition-all">
+            <div class="mb-4">
+              <span class="inline-block px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs font-semibold mb-3">UMKM & Statis</span>
+              <h3 class="text-xl font-bold text-slateDark">Landing Page / Sales Page</h3>
+              <p class="text-xs text-slate-500 mt-1">Fokus konversi promosi produk atau jasa tertentu.</p>
+            </div>
+            <div class="mb-5">
+              <p class="text-xs text-slate-500">Mulai dari</p>
+              <p class="text-3xl font-extrabold text-slateDark font-display">Rp 950.000</p>
+            </div>
+            <ul class="space-y-2.5 text-sm text-slate-600 mb-6 flex-1">
+              <li class="flex items-start gap-2"><svg class="w-4 h-4 text-emeraldOk mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg><span>1 halaman promosi fokus konversi</span></li>
+              <li class="flex items-start gap-2"><svg class="w-4 h-4 text-emeraldOk mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg><span>CTA WhatsApp pre-filled &amp; SEO dasar</span></li>
+              <li class="flex items-start gap-2"><svg class="w-4 h-4 text-emeraldOk mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg><span>Hosting GitHub Pages gratis &amp; SSL gratis</span></li>
+              <li class="flex items-start gap-2"><svg class="w-4 h-4 text-amber-500 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z" clip-rule="evenodd"/></svg><span>Domain kustom (opsional/terpisah)</span></li>
+              <li class="flex items-start gap-2"><svg class="w-4 h-4 text-emeraldOk mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg><span>2x revisi • Estimasi 3–5 hari kerja</span></li>
+            </ul>
+            <a href="#" data-wa-msg="Halo REZAWEB, saya tertarik dengan paket *Landing Page / Sales Page (Mulai dari Rp 950.000)*. Boleh minta info lanjut?" class="wa-link w-full text-center py-3 rounded-xl bg-amberCta hover:bg-amberHover text-slateDark font-bold shadow-sm transition-all">
+              Pilih Paket via WA
+            </a>
+          </div>
+
+          <!-- 3. Website Bisnis UMKM (BEST SELLER) -->
+          <div data-category="umkm" class="pricing-card relative flex flex-col rounded-2xl bg-gradient-to-br from-indigoDeep to-indigoBrand text-white p-6 shadow-glow border border-indigo-400/30">
+            <div class="absolute -top-3.5 right-5 px-3 py-1 rounded-full bg-amberCta text-slateDark text-xs font-extrabold shadow-md">
+              ★ Paling Diminati
+            </div>
+            <div class="mb-4">
+              <span class="inline-block px-2.5 py-1 rounded-md bg-white/15 text-indigo-100 text-xs font-semibold mb-3">UMKM & Statis</span>
+              <h3 class="text-xl font-bold text-white">Website Bisnis UMKM</h3>
+              <p class="text-xs text-indigo-200 mt-1">Paling pas untuk kuliner, toko lokal, laundry, & jasa.</p>
+            </div>
+            <div class="mb-5">
+              <p class="text-xs text-indigo-200">Mulai dari</p>
+              <p class="text-3xl font-extrabold text-white font-display">Rp 1.500.000</p>
+            </div>
+            <ul class="space-y-2.5 text-sm text-indigo-100 mb-6 flex-1">
+              <li class="flex items-start gap-2"><svg class="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg><span>Katalog / menu rapi &amp; form order WA + patokan</span></li>
+              <li class="flex items-start gap-2"><svg class="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg><span>Slot QRIS statis, jam buka &amp; lokasi</span></li>
+              <li class="flex items-start gap-2"><svg class="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg><span>Hosting GitHub Pages gratis &amp; SSL gratis</span></li>
+              <li class="flex items-start gap-2"><svg class="w-4 h-4 text-amber-300 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z" clip-rule="evenodd"/></svg><span>Domain kustom (opsional/terpisah)</span></li>
+              <li class="flex items-start gap-2"><svg class="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg><span>Responsif HP • Estimasi 5–7 hari kerja</span></li>
+            </ul>
+            <a href="#" data-wa-msg="Halo REZAWEB, saya tertarik dengan paket Best Seller *Website Bisnis UMKM (Mulai dari Rp 1.500.000)*. Boleh konsultasi?" class="wa-link w-full text-center py-3 rounded-xl bg-amberCta hover:bg-amberHover text-slateDark font-extrabold shadow-md transition-all">
+              Pilih Paket Best Seller
+            </a>
+          </div>
+
+          <!-- 4. Website Company Profile -->
+          <div data-category="bisnis" class="pricing-card flex flex-col rounded-2xl bg-white border border-slate-200 p-6 shadow-soft hover:shadow-card transition-all">
+            <div class="mb-4">
+              <span class="inline-block px-2.5 py-1 rounded-md bg-indigo-50 text-indigoBrand text-xs font-semibold mb-3">Bisnis & Custom</span>
+              <h3 class="text-xl font-bold text-slateDark">Website Company Profile</h3>
+              <p class="text-xs text-slate-500 mt-1">Tingkatkan kredibilitas perusahaan, klinik, atau CV.</p>
+            </div>
+            <div class="mb-5">
+              <p class="text-xs text-slate-500">Mulai dari</p>
+              <p class="text-3xl font-extrabold text-slateDark font-display">Rp 2.200.000</p>
+            </div>
+            <ul class="space-y-2.5 text-sm text-slate-600 mb-6 flex-1">
+              <li class="flex items-start gap-2"><svg class="w-4 h-4 text-emeraldOk mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg><span>Multi-halaman profil, layanan, &amp; FAQ</span></li>
+              <li class="flex items-start gap-2"><svg class="w-4 h-4 text-emeraldOk mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg><span>Struktur SEO dasar &amp; serah terima aset</span></li>
+              <li class="flex items-start gap-2"><svg class="w-4 h-4 text-emeraldOk mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg><span>Opsi statis: Hosting GitHub Pages gratis &amp; SSL gratis (Domain kustom opsional/terpisah)</span></li>
+              <li class="flex items-start gap-2"><svg class="w-4 h-4 text-amber-500 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z" clip-rule="evenodd"/></svg><span>Opsi CMS/dinamis: Hosting/VPS &amp; domain sesuai kesepakatan</span></li>
+              <li class="flex items-start gap-2"><svg class="w-4 h-4 text-emeraldOk mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg><span>Estimasi 7–10 hari kerja</span></li>
+            </ul>
+            <a href="#" data-wa-msg="Halo REZAWEB, saya tertarik dengan paket *Website Company Profile (Mulai dari Rp 2.200.000)*. Boleh minta info lanjut?" class="wa-link w-full text-center py-3 rounded-xl bg-amberCta hover:bg-amberHover text-slateDark font-bold shadow-sm transition-all">
+              Pilih Paket via WA
+            </a>
+          </div>
+
+          <!-- 5. Website Toko Online / Katalog Lanjut -->
+          <div data-category="bisnis" class="pricing-card flex flex-col rounded-2xl bg-white border border-slate-200 p-6 shadow-soft hover:shadow-card transition-all">
+            <div class="mb-4">
+              <span class="inline-block px-2.5 py-1 rounded-md bg-indigo-50 text-indigoBrand text-xs font-semibold mb-3">Bisnis & Custom</span>
+              <h3 class="text-xl font-bold text-slateDark">Toko Online / Katalog Lanjut</h3>
+              <p class="text-xs text-slate-500 mt-1">Untuk brand dengan banyak produk & varian.</p>
+            </div>
+            <div class="mb-5">
+              <p class="text-xs text-slate-500">Mulai dari</p>
+              <p class="text-3xl font-extrabold text-slateDark font-display">Rp 2.500.000</p>
+            </div>
+            <ul class="space-y-2.5 text-sm text-slate-600 mb-6 flex-1">
+              <li class="flex items-start gap-2"><svg class="w-4 h-4 text-emeraldOk mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg><span>Kategori &amp; varian produk + keranjang ke WA</span></li>
+              <li class="flex items-start gap-2"><svg class="w-4 h-4 text-emeraldOk mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg><span>Opsi QRIS statis / payment link &amp; panduan input</span></li>
+              <li class="flex items-start gap-2"><svg class="w-4 h-4 text-emeraldOk mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg><span>SSL gratis</span></li>
+              <li class="flex items-start gap-2"><svg class="w-4 h-4 text-amber-500 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg><span>Hosting/VPS &amp; domain sesuai kesepakatan</span></li>
+              <li class="flex items-start gap-2"><svg class="w-4 h-4 text-emeraldOk mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg><span>Estimasi 10–14 hari kerja</span></li>
+            </ul>
+            <a href="#" data-wa-msg="Halo REZAWEB, saya tertarik dengan paket *Toko Online / Katalog Lanjut (Mulai dari Rp 2.500.000)*. Boleh minta info lanjut?" class="wa-link w-full text-center py-3 rounded-xl bg-amberCta hover:bg-amberHover text-slateDark font-bold shadow-sm transition-all">
+              Pilih Paket via WA
+            </a>
+          </div>
+
+          <!-- 6. Website & Aplikasi Custom -->
+          <div data-category="bisnis" class="pricing-card flex flex-col rounded-2xl bg-white border border-slate-200 p-6 shadow-soft hover:shadow-card transition-all">
+            <div class="mb-4">
+              <span class="inline-block px-2.5 py-1 rounded-md bg-indigo-50 text-indigoBrand text-xs font-semibold mb-3">Bisnis & Custom</span>
+              <h3 class="text-xl font-bold text-slateDark">Website & Aplikasi Custom</h3>
+              <p class="text-xs text-slate-500 mt-1">Sistem informasi, dashboard internal, atau alur khusus.</p>
+            </div>
+            <div class="mb-5">
+              <p class="text-xs text-slate-500">Mulai dari</p>
+              <p class="text-3xl font-extrabold text-slateDark font-display">Rp 4.500.000</p>
+            </div>
+            <ul class="space-y-2.5 text-sm text-slate-600 mb-6 flex-1">
+              <li class="flex items-start gap-2"><svg class="w-4 h-4 text-emeraldOk mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg><span>Backend / database (PHP / Laravel) &amp; dashboard admin</span></li>
+              <li class="flex items-start gap-2"><svg class="w-4 h-4 text-emeraldOk mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg><span>API / alur khusus sesuai scope</span></li>
+              <li class="flex items-start gap-2"><svg class="w-4 h-4 text-emeraldOk mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg><span>SSL gratis</span></li>
+              <li class="flex items-start gap-2"><svg class="w-4 h-4 text-amber-500 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg><span>Hosting/VPS &amp; domain sesuai kesepakatan</span></li>
+            </ul>
+            <a href="#" data-wa-msg="Halo REZAWEB, saya ingin diskusi proyek *Website & Aplikasi Custom (Mulai dari Rp 4.500.000)*." class="wa-link w-full text-center py-3 rounded-xl bg-amberCta hover:bg-amberHover text-slateDark font-bold shadow-sm transition-all">
+              Diskusi Proyek via WA
+            </a>
+          </div>
+
+          <!-- 7. Jasa Upload & Domain -->
+          <div data-category="addon" class="pricing-card flex flex-col rounded-2xl bg-white border border-slate-200 p-6 shadow-soft hover:shadow-card transition-all">
+            <div class="mb-4">
+              <span class="inline-block px-2.5 py-1 rounded-md bg-amber-100 text-slateDark text-xs font-bold mb-3">Add-On &amp; Revisi</span>
+              <h3 class="text-xl font-bold text-slateDark">Jasa Upload Website &amp; Domain</h3>
+              <p class="text-xs text-slate-500 mt-1">Rincian biaya upload &amp; domain sesuai kebutuhan statis atau dinamis.</p>
+            </div>
+            <div class="space-y-2.5 mb-6 flex-1 text-xs text-slate-600">
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+                <div class="flex items-center justify-between gap-2">
+                  <p class="text-sm font-bold text-slateDark">Domain .com &amp; hosting 1 tahun</p>
+                  <span class="font-extrabold text-indigoBrand shrink-0">Rp 530.000</span>
+                </div>
+                <p class="mt-1">Scope <strong>dinamis (cPanel/hosting)</strong> untuk web PHP/database/CMS; dapat juga dikaitkan ke web statis sesuai konfigurasi.</p>
+              </div>
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+                <div class="flex items-center justify-between gap-2">
+                  <p class="text-sm font-bold text-slateDark">Upload tanpa domain</p>
+                  <span class="font-extrabold text-indigoBrand shrink-0">Rp 175.000</span>
+                </div>
+                <p class="mt-1">Scope <strong>statis (GitHub Pages)</strong> dengan subdomain bawaan gratis atau upload file ke hosting/cPanel yang sudah dimiliki.</p>
+              </div>
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+                <div class="flex items-center justify-between gap-2">
+                  <p class="text-sm font-bold text-slateDark">Domain pribadi</p>
+                  <span class="font-extrabold text-indigoBrand shrink-0">Rp 275.000</span>
+                </div>
+                <p class="mt-1">Registrasi/setup domain kustom pribadi (berlaku tahunan; bisa dihubungkan ke <strong>GitHub Pages statis</strong> maupun <strong>cPanel/hosting dinamis</strong>).</p>
+              </div>
+            </div>
+            <a href="#" data-wa-msg="Halo REZAWEB, saya butuh bantuan *Jasa Upload Website & Domain*." class="wa-link w-full text-center py-3 rounded-xl bg-amberCta hover:bg-amberHover text-slateDark font-bold shadow-sm transition-all">
+              Pilih Add-On via WA
+            </a>
+          </div>
+
+          <!-- 8. Jasa Revisi & Maintenance -->
+          <div data-category="addon" class="pricing-card flex flex-col rounded-2xl bg-white border border-slate-200 p-6 shadow-soft hover:shadow-card transition-all">
+            <div class="mb-4">
+              <span class="inline-block px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-bold mb-3">Add-On &amp; Revisi</span>
+              <h3 class="text-xl font-bold text-slateDark">Jasa Revisi &amp; Maintenance</h3>
+              <p class="text-xs text-slate-500 mt-1">Perawatan &amp; pembaruan berkala sesuai ruang lingkup.</p>
+            </div>
+            <div class="mb-5">
+              <p class="text-xs text-slate-500">Biaya</p>
+              <p class="text-2xl font-extrabold text-slateDark font-display">Sesuai Ruang Lingkup</p>
+            </div>
+            <ul class="space-y-2.5 text-sm text-slate-600 mb-6 flex-1">
+              <li class="flex items-start gap-2"><svg class="w-4 h-4 text-emeraldOk mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg><span>Perbaikan tampilan &amp; layout</span></li>
+              <li class="flex items-start gap-2"><svg class="w-4 h-4 text-emeraldOk mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg><span>Update promo, harga, atau menu</span></li>
+              <li class="flex items-start gap-2"><svg class="w-4 h-4 text-emeraldOk mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg><span>Debugging &amp; penyesuaian responsivitas</span></li>
+              <li class="flex items-start gap-2"><svg class="w-4 h-4 text-emeraldOk mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg><span>Backup &amp; pengecekan link/form WA</span></li>
+            </ul>
+            <a href="#" data-wa-msg="Halo REZAWEB, saya butuh *Jasa Revisi & Maintenance* untuk website saya." class="wa-link w-full text-center py-3 rounded-xl bg-amberCta hover:bg-amberHover text-slateDark font-bold shadow-sm transition-all">
+              Konsultasi Revisi WA
+            </a>
+          </div>
+
+          <!-- 9. Konsultasi / Audit Web -->
+          <div data-category="addon" class="pricing-card flex flex-col rounded-2xl bg-white border border-slate-200 p-6 shadow-soft hover:shadow-card transition-all">
+            <div class="mb-4">
+              <span class="inline-block px-2.5 py-1 rounded-md bg-indigo-50 text-indigoBrand text-xs font-bold mb-3">Add-On &amp; Revisi</span>
+              <h3 class="text-xl font-bold text-slateDark">Konsultasi / Audit Web</h3>
+              <p class="text-xs text-slate-500 mt-1">Evaluasi tampilan, kecepatan, alur order WA, &amp; struktur SEO.</p>
+            </div>
+            <div class="mb-5">
+              <p class="text-xs text-slate-500">Biaya</p>
+              <p class="text-2xl font-extrabold text-slateDark font-display">Gratis Awal / Sesuai Scope</p>
+            </div>
+            <ul class="space-y-2.5 text-sm text-slate-600 mb-6 flex-1">
+              <li class="flex items-start gap-2"><svg class="w-4 h-4 text-emeraldOk mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg><span>Audit UX &amp; tampilan di layar HP</span></li>
+              <li class="flex items-start gap-2"><svg class="w-4 h-4 text-emeraldOk mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg><span>Review alur katalog, ongkir, &amp; QRIS statis</span></li>
+              <li class="flex items-start gap-2"><svg class="w-4 h-4 text-emeraldOk mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg><span>Saran pilihan GitHub Pages vs hosting/VPS</span></li>
+              <li class="flex items-start gap-2"><svg class="w-4 h-4 text-emeraldOk mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg><span>Rekomendasi langkah perbaikan prioritas</span></li>
+            </ul>
+            <a href="#" data-wa-msg="Halo REZAWEB, saya ingin *Konsultasi / Audit Web* untuk usaha saya." class="wa-link w-full text-center py-3 rounded-xl bg-amberCta hover:bg-amberHover text-slateDark font-bold shadow-sm transition-all">
+              Jadwalkan Audit via WA
+            </a>
+          </div>
+        </div>
+
+        <!-- Penjelasan Singkat: Domain, Hosting & SSL (3 Kartu Mini di bawah Pricelist) -->
+        <div class="mt-14 pt-10 border-t border-slate-200 reveal">
+          <div class="text-center max-w-2xl mx-auto mb-8">
+            <span class="inline-block px-3 py-1 rounded-full bg-indigo-50 text-indigoBrand text-xs font-bold mb-2">Panduan Infrastruktur</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slateDark">Penjelasan Singkat: Domain, Hosting &amp; SSL</h3>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- Kartu 1: Domain -->
+            <div class="rounded-2xl bg-[#F8FAFC] border border-slate-200 p-5 shadow-soft">
+              <div class="flex items-center gap-2.5 mb-2.5">
+                <span class="w-8 h-8 rounded-lg bg-indigo-100 text-indigoBrand font-display font-extrabold text-xs flex items-center justify-center">01</span>
+                <h4 class="text-base font-bold text-slateDark">Domain</h4>
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Alamat website di internet—tersedia pilihan <strong>subdomain bawaan gratis</strong> atau <strong>domain kustom berbayar tahunan</strong> (seperti <code class="text-xs bg-white px-1.5 py-0.5 rounded border border-slate-200">namabisnis.com</code>) agar brand terlihat lebih resmi.
+              </p>
+            </div>
+
+            <!-- Kartu 2: Hosting -->
+            <div class="rounded-2xl bg-[#F8FAFC] border border-slate-200 p-5 shadow-soft">
+              <div class="flex items-center gap-2.5 mb-2.5">
+                <span class="w-8 h-8 rounded-lg bg-amber-100 text-slateDark font-display font-extrabold text-xs flex items-center justify-center">02</span>
+                <h4 class="text-base font-bold text-slateDark">Hosting</h4>
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Ruang penyimpanan file atau server aplikasi: <strong>GitHub Pages gratis</strong> untuk web statis, sedangkan <strong>hosting/VPS berbayar</strong> digunakan untuk web dinamis, database, atau CMS.
+              </p>
+            </div>
+
+            <!-- Kartu 3: SSL -->
+            <div class="rounded-2xl bg-[#F8FAFC] border border-slate-200 p-5 shadow-soft">
+              <div class="flex items-center gap-2.5 mb-2.5">
+                <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 font-display font-extrabold text-xs flex items-center justify-center">03</span>
+                <h4 class="text-base font-bold text-slateDark">SSL</h4>
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Sertifikat enkripsi <strong>HTTPS</strong> agar koneksi data antara pengunjung dan website aman, meningkatkan kepercayaan pelanggan, serta tidak diblokir atau ditandai tidak aman oleh browser.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CARA KERJA ORDER, ANTAR KE RUMAH & PEMBAYARAN (4 LANGKAH)
+    ========================================================== -->
+    <section id="alur-order" class="py-16 md:py-24 bg-[#F8FAFC]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slateDark">Cara Kerja Order, Antar ke Rumah &amp; Pembayaran</h2>
+          <div class="w-20 h-1.5 mx-auto mt-3.5 rounded-full bg-gradient-to-r from-indigoBrand via-indigoAccent to-amberCta"></div>
+          <p class="text-slate-600 mt-4 text-sm sm:text-base">Alur praktis yang transparan untuk pemilik UMKM dan pelanggan sehari-hari.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Step 1 -->
+          <div class="reveal rounded-2xl bg-white border border-slate-200 p-6 shadow-soft flex flex-col">
+            <div class="w-10 h-10 rounded-xl bg-indigoBrand text-white font-display font-extrabold text-sm flex items-center justify-center mb-4">
+              1
+            </div>
+            <h3 class="text-lg font-bold text-slateDark mb-2">Order Rapi ke WhatsApp</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Pembeli memilih produk atau menu, mengisi nama, alamat lengkap, dan patokan rumah, lalu mengirim ringkasan pesanan langsung ke WhatsApp toko.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="reveal rounded-2xl bg-white border border-slate-200 p-6 shadow-soft flex flex-col">
+            <div class="w-10 h-10 rounded-xl bg-amberCta text-slateDark font-display font-extrabold text-sm flex items-center justify-center mb-4">
+              2
+            </div>
+            <h3 class="text-lg font-bold text-slateDark mb-2">Delivery &amp; Ongkir (Bukan Auto-Dispatch)</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Website tidak otomatis memanggil driver GoFood/GrabFood. Pengantaran bisa memakai kurir toko, ojek instan yang dipesan manual oleh admin, atau ojek langganan. Ongkir flat per area atau dicek admin lewat WA.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="reveal rounded-2xl bg-white border border-slate-200 p-6 shadow-soft flex flex-col">
+            <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white font-display font-extrabold text-sm flex items-center justify-center mb-4">
+              3
+            </div>
+            <h3 class="text-lg font-bold text-slateDark mb-2">Pembayaran Hemat (QRIS Statis)</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Secara default menampilkan QRIS statis toko dan bukti pembayaran dikirim di WA tanpa potongan payment gateway. Payment link resmi opsional; POS atau auto-lunas masuk proyek custom.
+            </p>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="reveal rounded-2xl bg-white border border-slate-200 p-6 shadow-soft flex flex-col">
+            <div class="w-10 h-10 rounded-xl bg-slateDark text-white font-display font-extrabold text-sm flex items-center justify-center mb-4">
+              4
+            </div>
+            <h3 class="text-lg font-bold text-slateDark mb-2">Pelengkap GoFood / GrabFood</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Aplikasi besar sangat berguna untuk mencari pembeli baru, sedangkan website + WhatsApp membantu repeat order pelanggan langganan tanpa potongan komisi aplikasi.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PORTOFOLIO (PURE CSS MOCKUP CARDS + MODAL)
+    ========================================================== -->
+    <section id="portofolio" class="py-16 md:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slateDark">Contoh Konsep &amp; Portofolio</h2>
+          <div class="w-20 h-1.5 mx-auto mt-3.5 rounded-full bg-gradient-to-r from-indigoBrand via-indigoAccent to-amberCta"></div>
+          <p class="text-slate-600 mt-4 text-sm sm:text-base">Beberapa contoh tampilan website yang dapat disesuaikan dengan identitas merek Anda.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Portfolio 1 -->
+          <div class="reveal rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-soft hover:shadow-card transition-all flex flex-col">
+            <div class="h-48 bg-gradient-to-br from-amber-50 via-orange-100 to-amber-200 p-4 flex items-center justify-center">
+              <div class="w-full max-w-[240px] rounded-xl bg-white shadow-md p-3 border border-amber-200/70">
+                <div class="flex justify-between items-center mb-2">
+                  <div class="h-2.5 w-20 bg-slate-800 rounded"></div>
+                  <div class="h-4 w-10 bg-amberCta rounded"></div>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="h-16 rounded-lg bg-amber-100 flex items-center justify-center text-xl">🍜</div>
+                  <div class="h-16 rounded-lg bg-orange-100 flex items-center justify-center text-xl">🧋</div>
+                </div>
+              </div>
+            </div>
+            <div class="p-5 flex-1 flex flex-col">
+              <span class="text-xs font-bold text-indigoAccent uppercase tracking-wider">UMKM Kuliner</span>
+              <h3 class="text-lg font-bold text-slateDark mt-1">Katalog Kedai Kopi &amp; Eatery</h3>
+              <p class="text-sm text-slate-600 mt-2 mb-5 flex-1">Menu digital lengkap dengan keranjang kalkulasi ke WA dan QRIS statis.</p>
+              <div class="flex gap-2">
+                <button onclick="openModal('Katalog Kedai Kopi & Eatery', 'Website statis berbasis HTML/Tailwind/JS dengan alur order WhatsApp otomatis, kolom alamat & patokan rumah, serta slot QRIS statis untuk mempermudah pembayaran tanpa komisi.', 'UMKM & Statis')" class="flex-1 py-2 rounded-lg bg-slateDark hover:bg-slate-800 text-white text-xs font-bold transition-colors">
+                  Detail
+                </button>
+                <a href="#" data-wa-msg="Halo REZAWEB, saya ingin lihat contoh demo *Katalog Kedai Kopi & Eatery*." class="wa-link flex-1 text-center py-2 rounded-lg bg-amberCta hover:bg-amberHover text-slateDark text-xs font-bold transition-colors">
+                  Lihat Demo
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Portfolio 2 -->
+          <div class="reveal rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-soft hover:shadow-card transition-all flex flex-col">
+            <div class="h-48 bg-gradient-to-br from-indigo-100 via-blue-100 to-indigo-200 p-4 flex items-center justify-center">
+              <div class="w-full max-w-[240px] rounded-xl bg-white shadow-md p-3 border border-indigo-200/70">
+                <div class="h-3 w-28 bg-indigoBrand rounded mb-2"></div>
+                <div class="h-2 w-full bg-slate-200 rounded mb-1.5"></div>
+                <div class="h-2 w-4/5 bg-slate-200 rounded mb-3"></div>
+                <div class="grid grid-cols-3 gap-1.5">
+                  <div class="h-10 rounded bg-indigo-50"></div>
+                  <div class="h-10 rounded bg-indigo-50"></div>
+                  <div class="h-10 rounded bg-indigo-50"></div>
+                </div>
+              </div>
+            </div>
+            <div class="p-5 flex-1 flex flex-col">
+              <span class="text-xs font-bold text-indigoAccent uppercase tracking-wider">Company Profile</span>
+              <h3 class="text-lg font-bold text-slateDark mt-1">Profil Perusahaan Jasa</h3>
+              <p class="text-sm text-slate-600 mt-2 mb-5 flex-1">Multi-halaman rapi menampilkan legalitas, layanan, portofolio, dan FAQ.</p>
+              <div class="flex gap-2">
+                <button onclick="openModal('Profil Perusahaan Jasa', 'Website Company Profile multi-halaman dengan struktur SEO dasar, tampilan elegan di mobile maupun desktop, dan tombol konsultasi langsung ke WhatsApp tim marketing.', 'Bisnis & Custom')" class="flex-1 py-2 rounded-lg bg-slateDark hover:bg-slate-800 text-white text-xs font-bold transition-colors">
+                  Detail
+                </button>
+                <a href="#" data-wa-msg="Halo REZAWEB, saya ingin lihat contoh demo *Profil Perusahaan Jasa*." class="wa-link flex-1 text-center py-2 rounded-lg bg-amberCta hover:bg-amberHover text-slateDark text-xs font-bold transition-colors">
+                  Lihat Demo
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Portfolio 3 -->
+          <div class="reveal rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-soft hover:shadow-card transition-all flex flex-col">
+            <div class="h-48 bg-gradient-to-br from-emerald-50 via-teal-100 to-emerald-200 p-4 flex items-center justify-center">
+              <div class="w-full max-w-[240px] rounded-xl bg-slateDark shadow-md p-3 border border-slate-700 text-white">
+                <div class="flex items-center justify-between mb-2">
+                  <div class="h-2.5 w-16 bg-emerald-400 rounded"></div>
+                  <div class="h-2.5 w-8 bg-amberCta rounded"></div>
+                </div>
+                <div class="space-y-1.5">
+                  <div class="h-7 rounded bg-slate-800 flex items-center px-2 justify-between"><span class="w-12 h-1.5 bg-slate-500 rounded"></span><span class="w-6 h-1.5 bg-emerald-400 rounded"></span></div>
+                  <div class="h-7 rounded bg-slate-800 flex items-center px-2 justify-between"><span class="w-16 h-1.5 bg-slate-500 rounded"></span><span class="w-6 h-1.5 bg-amber-400 rounded"></span></div>
+                  <div class="h-7 rounded bg-slate-800 flex items-center px-2 justify-between"><span class="w-10 h-1.5 bg-slate-500 rounded"></span><span class="w-6 h-1.5 bg-indigo-400 rounded"></span></div>
+                </div>
+              </div>
+            </div>
+            <div class="p-5 flex-1 flex flex-col">
+              <span class="text-xs font-bold text-emerald-700 uppercase tracking-wider">Web App Custom</span>
+              <h3 class="text-lg font-bold text-slateDark mt-1">Dashboard Admin &amp; Laporan</h3>
+              <p class="text-sm text-slate-600 mt-2 mb-5 flex-1">Sistem pengelolaan data transaksi, stok, dan laporan berbasis web.</p>
+              <div class="flex gap-2">
+                <button onclick="openModal('Dashboard Admin & Laporan', 'Aplikasi web custom menggunakan PHP/Laravel & MySQL dengan fitur login, manajemen data produk/pesanan, dan rekap laporan siap cetak. Memerlukan hosting/VPS.', 'Bisnis & Custom')" class="flex-1 py-2 rounded-lg bg-slateDark hover:bg-slate-800 text-white text-xs font-bold transition-colors">
+                  Detail
+                </button>
+                <a href="#" data-wa-msg="Halo REZAWEB, saya ingin diskusi *Dashboard Admin & Laporan*." class="wa-link flex-1 text-center py-2 rounded-lg bg-amberCta hover:bg-amberHover text-slateDark text-xs font-bold transition-colors">
+                  Lihat Demo
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Baris Klien (Grayscale Placeholder) -->
+        <div class="mt-16 pt-10 border-t border-slate-200 text-center reveal">
+          <p class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-6">Cocok Untuk Berbagai Jenis Usaha</p>
+          <div class="flex flex-wrap justify-center items-center gap-x-10 gap-y-4 text-slate-400 font-display font-bold text-lg">
+            <span class="hover:text-slate-600 transition-colors">KOPI LOKAL</span>
+            <span class="hover:text-slate-600 transition-colors">WARUNG MAKAN</span>
+            <span class="hover:text-slate-600 transition-colors">LAUNDRY EXPRESS</span>
+            <span class="hover:text-slate-600 transition-colors">KLINIK SEHAT</span>
+            <span class="hover:text-slate-600 transition-colors">BENGKEL MOTOR</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TESTIMONI
+    ========================================================== -->
+    <section id="testimoni" class="py-16 md:py-24 bg-[#F8FAFC]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slateDark">Kata Klien Kami</h2>
+          <div class="w-20 h-1.5 mx-auto mt-3.5 rounded-full bg-gradient-to-r from-indigoBrand via-indigoAccent to-amberCta"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="reveal rounded-2xl bg-white border border-slate-200 p-6 shadow-soft">
+            <div class="text-amberCta text-sm mb-3">★★★★★</div>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">“Pelanggan langganan sekarang tinggal klik menu dari web, alamat dan patokan langsung masuk rapi ke WhatsApp. Admin jauh lebih cepat rekap.”</p>
+            <p class="text-sm font-bold text-slateDark">Rina — Pemilik Kedai Kopi</p>
+            <p class="text-xs text-slate-500">Paket Website Bisnis UMKM</p>
+          </div>
+
+          <div class="reveal rounded-2xl bg-white border border-slate-200 p-6 shadow-soft">
+            <div class="text-amberCta text-sm mb-3">★★★★★</div>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">“Penjelasannya jujur dari awal soal GitHub Pages dan domain. Tidak ada biaya bulanan yang bikin kaget, hasilnya juga rapi di HP.”</p>
+            <p class="text-sm font-bold text-slateDark">Dedi — Jasa Servis AC</p>
+            <p class="text-xs text-slate-500">Paket Landing Page</p>
+          </div>
+
+          <div class="reveal rounded-2xl bg-white border border-slate-200 p-6 shadow-soft">
+            <div class="text-amberCta text-sm mb-3">★★★★★</div>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">“Sangat membantu untuk presentasi profil usaha ke calon klien besar. Revisi cepat dan komunikasi via WA enak.”</p>
+            <p class="text-sm font-bold text-slateDark">Ayu — Direktur CV Mandiri</p>
+            <p class="text-xs text-slate-500">Paket Company Profile</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         FAQ INTERAKTIF (ACCORDION)
+    ========================================================== -->
+    <section id="faq" class="py-16 md:py-24 bg-white">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10 reveal">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slateDark">Pertanyaan yang Sering Ditanyakan</h2>
+          <div class="w-20 h-1.5 mx-auto mt-3.5 rounded-full bg-gradient-to-r from-indigoBrand via-indigoAccent to-amberCta"></div>
+        </div>
+
+        <div class="space-y-3 reveal" id="faq-container">
+          <!-- FAQ 1 -->
+          <div class="accordion-item rounded-2xl border border-slate-200 bg-white overflow-hidden">
+            <button class="accordion-btn w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-bold text-slateDark text-sm sm:text-base hover:bg-slate-50 transition-colors">
+              <span>Kalau ada yang pesan makanan/delivery nasi goreng dari web, yang mengantar siapa?</span>
+              <svg class="accordion-icon w-5 h-5 text-indigoAccent shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+                Website tidak memanggil driver secara otomatis. Saat pesanan nasi goreng atau makanan masuk ke WhatsApp admin, pengantaran bisa memakai kurir internal toko, ojek instan yang dipesan manual oleh admin, atau ojek langganan di sekitar lokasi Anda.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="accordion-item rounded-2xl border border-slate-200 bg-white overflow-hidden">
+            <button class="accordion-btn w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-bold text-slateDark text-sm sm:text-base hover:bg-slate-50 transition-colors">
+              <span>Apakah bisa hitung ongkir real-time seperti aplikasi ojek online?</span>
+              <svg class="accordion-icon w-5 h-5 text-indigoAccent shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+                Untuk paket UMKM statis, ongkir biasanya menggunakan tarif flat per area/kelurahan atau dicek manual oleh admin lewat WhatsApp. Integrasi ongkir real-time otomatis memerlukan API pihak ketiga berbayar dan masuk ke proyek custom.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="accordion-item rounded-2xl border border-slate-200 bg-white overflow-hidden">
+            <button class="accordion-btn w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-bold text-slateDark text-sm sm:text-base hover:bg-slate-50 transition-colors">
+              <span>Kalau sudah pakai GoFood/GrabFood, masih butuh website?</span>
+              <svg class="accordion-icon w-5 h-5 text-indigoAccent shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+                Sangat disarankan sebagai pelengkap. Gunakan GoFood/GrabFood untuk menjangkau pembeli baru, lalu arahkan pelanggan langganan untuk repeat order lewat website + WhatsApp agar Anda tidak terkena potongan komisi aplikasi.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="accordion-item rounded-2xl border border-slate-200 bg-white overflow-hidden">
+            <button class="accordion-btn w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-bold text-slateDark text-sm sm:text-base hover:bg-slate-50 transition-colors">
+              <span>Pembayarannya pakai apa (QRIS statis vs otomatis)?</span>
+              <svg class="accordion-icon w-5 h-5 text-indigoAccent shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+                Secara default kami menampilkan QRIS statis milik toko atau nomor rekening, lalu pembeli mengirimkan bukti transfer di WA (hemat tanpa potongan payment gateway). Payment link otomatis atau POS masuk opsi tambahan/proyek custom.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 5 -->
+          <div class="accordion-item rounded-2xl border border-slate-200 bg-white overflow-hidden">
+            <button class="accordion-btn w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-bold text-slateDark text-sm sm:text-base hover:bg-slate-50 transition-colors">
+              <span>Apakah pakai GitHub Pages wajib beli hosting?</span>
+              <svg class="accordion-icon w-5 h-5 text-indigoAccent shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner px-5 pb-4 text-sm text-slate-600 leading-relaxed space-y-2">
+                <p>
+                  <strong>Tidak wajib beli hosting</strong> untuk website statis—<strong>GitHub Pages gratis</strong> sudah menyediakan ruang penyimpanan file statis dan <strong>SSL (HTTPS) gratis</strong> agar akses aman dan tidak diblokir browser.
+                </p>
+                <p>
+                  Untuk alamat website, tersedia <strong>subdomain bawaan gratis</strong> atau <strong>domain kustom berbayar tahunan</strong> (opsional/terpisah). Sementara itu, jika website membutuhkan backend, database, atau CMS dinamis, barulah diperlukan <strong>hosting/cPanel atau VPS berbayar</strong>.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 6 -->
+          <div class="accordion-item rounded-2xl border border-slate-200 bg-white overflow-hidden">
+            <button class="accordion-btn w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-bold text-slateDark text-sm sm:text-base hover:bg-slate-50 transition-colors">
+              <span>Berapa lama pengerjaan dan bagaimana sistem revisinya?</span>
+              <svg class="accordion-icon w-5 h-5 text-indigoAccent shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+                Estimasi pengerjaan mulai dari 3–5 hari kerja untuk landing page/portofolio, 5–7 hari untuk website UMKM, dan 7–14 hari untuk company profile atau toko online lanjut. Setiap paket memiliki batas revisi minor yang jelas sesuai kesepakatan awal.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER MODERN
+  ========================================================== -->
+  <footer class="bg-slateDark text-slate-300 pt-14 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-slate-800">
+        <!-- Kolom 1: Tentang Brand -->
+        <div>
+          <div class="flex items-center gap-2.5 mb-4">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigoBrand to-indigoAccent flex items-center justify-center">
+              <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-3 3 3 3m8-6l3 3-3 3M13.5 6l-3 12" />
+              </svg>
+            </div>
+            <span class="font-display font-extrabold text-lg text-white brand-name">REZAWEB</span>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed max-w-sm">
+            Solusi jasa pembuatan website katalog, landing page, company profile, dan sistem custom yang rapi, cepat, serta siap pakai untuk bisnis modern.
+          </p>
+        </div>
+
+        <!-- Kolom 2: Tautan Cepat -->
+        <div>
+          <h4 class="font-bold text-white text-sm uppercase tracking-wider mb-4">Tautan Cepat</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#beranda" class="hover:text-amberCta transition-colors">Beranda</a></li>
+            <li><a href="#teknologi" class="hover:text-amberCta transition-colors">Teknologi</a></li>
+            <li><a href="#pricelist" class="hover:text-amberCta transition-colors">Pricelist</a></li>
+            <li><a href="#alur-order" class="hover:text-amberCta transition-colors">Alur Order</a></li>
+            <li><a href="#faq" class="hover:text-amberCta transition-colors">FAQ</a></li>
+          </ul>
+        </div>
+
+        <!-- Kolom 3: Kontak -->
+        <div>
+          <h4 class="font-bold text-white text-sm uppercase tracking-wider mb-4">Kontak &amp; Konsultasi</h4>
+          <ul class="space-y-2.5 text-sm text-slate-400">
+            <li>WhatsApp: <a href="#" data-wa-msg="Halo REZAWEB, saya ingin konsultasi pembuatan website." class="wa-link text-amberCta font-semibold hover:underline brand-wa-display">+62 8XX-XXXX-XXXX</a></li>
+            <li>Email: <span class="text-slate-300 brand-email">halo@rezaweb.id</span></li>
+            <li>Lokasi: <span class="text-slate-300 brand-location">Makassar, Sulawesi Selatan (Melayani Seluruh Indonesia)</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>&copy; <span id="current-year"></span> <span class="brand-name text-slate-300 font-semibold">REZAWEB</span>. Hak cipta dilindungi.</p>
+        <p class="text-center sm:text-right">Disclaimer: Harga &amp; fitur dapat menyesuaikan scope proyek yang disepakati di awal.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       FLOATING WHATSAPP BUTTON + TOOLTIP
+  ========================================================== -->
+  <div class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex items-center gap-2.5 max-w-[calc(100vw-2rem)] group">
+    <span class="hidden md:inline-block px-3 py-1.5 rounded-xl bg-slateDark text-white text-xs font-bold shadow-lg whitespace-nowrap opacity-95 group-hover:opacity-100 transition-opacity">
+      Tanya Dulu Gratis
+    </span>
+    <a href="#" data-wa-msg="Halo REZAWEB, saya mau tanya dulu soal pembuatan website." aria-label="Chat WhatsApp" class="wa-link wa-pulse relative w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-full bg-waGreen hover:bg-[#20bd5a] text-slateDark flex items-center justify-center shadow-xl transition-transform hover:scale-105">
+      <svg class="w-6 h-6 sm:w-7 sm:h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+      </svg>
+    </a>
+  </div>
+
+  <!-- =========================================================
+       MODAL DETAIL PORTOFOLIO
+  ========================================================== -->
+  <div id="portfolio-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 relative">
+      <button onclick="closeModal()" aria-label="Tutup" class="absolute top-4 right-4 p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slateDark">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <span id="modal-category" class="inline-block px-2.5 py-1 rounded-md bg-indigo-50 text-indigoBrand text-xs font-bold mb-2"></span>
+      <h3 id="modal-title" class="text-xl font-bold text-slateDark mb-3"></h3>
+      <p id="modal-desc" class="text-sm text-slate-600 leading-relaxed mb-6"></p>
+      <div class="flex gap-3">
+        <button onclick="closeModal()" class="flex-1 py-2.5 rounded-xl border border-slate-300 text-slateDark font-semibold text-sm hover:bg-slate-50">Tutup</button>
+        <a id="modal-wa-btn" href="#" target="_blank" rel="noopener" class="flex-1 text-center py-2.5 rounded-xl bg-amberCta hover:bg-amberHover text-slateDark font-bold text-sm">Pesan Serupa</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       KONFIGURASI UTAMA & VANILLA JAVASCRIPT
+  ========================================================== -->
+  <script>
+    // 1. Konfigurasi Brand (Ubah di satu tempat ini saja)
+    const SITE_CONFIG = {
+      brandName: "REZAWEB",
+      whatsappNumber: "628XXXXXXXXXX", // Format: 628... tanpa spasi/tanda +
+      whatsappDisplay: "+62 8XX-XXXX-XXXX",
+      email: "halo@rezaweb.id",
+      location: "Makassar, Sulawesi Selatan (Melayani Seluruh Indonesia)"
+    };
+
+    // Terapkan konfigurasi ke elemen DOM
+    document.querySelectorAll('.brand-name').forEach(el => el.textContent = SITE_CONFIG.brandName);
+    document.querySelectorAll('.brand-wa-display').forEach(el => el.textContent = SITE_CONFIG.whatsappDisplay);
+    document.querySelectorAll('.brand-email').forEach(el => el.textContent = SITE_CONFIG.email);
+    document.querySelectorAll('.brand-location').forEach(el => el.textContent = SITE_CONFIG.location);
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // Generate link WhatsApp otomatis
+    document.querySelectorAll('.wa-link').forEach(link => {
+      const msg = link.getAttribute('data-wa-msg') || `Halo ${SITE_CONFIG.brandName}, saya ingin konsultasi.`;
+      link.setAttribute('href', `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`);
+      link.setAttribute('target', '_blank');
+      link.setAttribute('rel', 'noopener noreferrer');
+    });
+
+    // 2. Sticky Glass Navbar saat scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 24) {
+        navbar.classList.add('nav-scrolled');
+      } else {
+        navbar.classList.remove('nav-scrolled');
+      }
+    });
+
+    // 3. Mobile Hamburger Menu
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    // 4. Filter Tab Pricelist Interaktif
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const pricingCards = document.querySelectorAll('.pricing-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+
+        // Update active button style
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-indigoBrand', 'text-white', 'shadow-sm');
+          b.classList.add('bg-slate-100', 'text-slate-700');
+        });
+        btn.classList.add('bg-indigoBrand', 'text-white', 'shadow-sm');
+        btn.classList.remove('bg-slate-100', 'text-slate-700');
+
+        // Tampilkan / sembunyikan kartu
+        pricingCards.forEach(card => {
+          const category = card.getAttribute('data-category');
+          if (filter === 'all' || category === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // 5. FAQ Accordion Interaktif
+    document.querySelectorAll('.accordion-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const isOpen = item.classList.contains('open');
+
+        // Tutup semua item lain
+        document.querySelectorAll('.accordion-item').forEach(el => el.classList.remove('open'));
+
+        // Buka item yang diklik jika sebelumnya tertutup
+        if (!isOpen) item.classList.add('open');
+      });
+    });
+
+    // 6. Scroll Reveal (Intersection Observer)
+    const revealElements = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealElements.forEach(el => observer.observe(el));
+    } else {
+      revealElements.forEach(el => el.classList.add('visible'));
+    }
+
+    // 7. Modal Portofolio
+    const modal = document.getElementById('portfolio-modal');
+    function openModal(title, desc, category) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-desc').textContent = desc;
+      document.getElementById('modal-category').textContent = category;
+      document.getElementById('modal-wa-btn').href = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(`Halo ${SITE_CONFIG.brandName}, saya tertarik membuat website serupa dengan *${title}*.`)}`;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+  </script>
+</body>
+</html>
