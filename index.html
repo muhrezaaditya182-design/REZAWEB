@@ -13,7 +13,7 @@
 
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Lucide Icons via CDN (satu keluarga ikon vektor konsisten) -->
+  <!-- Lucide Icons via CDN -->
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 
   <script>
@@ -142,7 +142,6 @@
       opacity: 1;
     }
 
-    /* Hormati preferensi pengurangan gerak pengguna */
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .reveal {
@@ -188,8 +187,8 @@
         ],
         refType: "umkm",
         links: [
-          { label: "Web 1", name: "Kampoeng Kuliner Makassar", url: "https://github.com/" },
-          { label: "Web 2", name: "Karya Mandiri Teknik", url: "https://github.com/" }
+          { label: "Web 1", name: "Shinka Salon", url: "https://muhrezaaditya182-design.github.io/shinka-salon/" },
+          { label: "Web 2", name: "Kampoeng Kuliner Makassar", url: "https://muhrezaaditya182-design.github.io/kampoeng-kuliner/" }
         ]
       },
       card2: {
@@ -207,17 +206,17 @@
         ],
         refType: "compro",
         links: [
-          { label: "Web 3", name: "PT Samudra Biru Logistics", url: "https://github.com/" },
-          { label: "Web 4", name: "Klinik Kesehatan Online", url: "https://github.com/" }
+          { label: "Web 1", name: "PT Samudra Biru", url: "https://muhrezaaditya182-design.github.io/PT-samudra-biru" },
+          { label: "Web 2", name: "Klinik Kesehatan Online (KKO)", url: "https://muhrezaaditya182-design.github.io/KKO/" }
         ]
       },
       card3: {
-        title: "Video Projek Laravel",
+        title: "Video Projek Laravel — NusaHR",
         badge: "Proyek Klien",
         badgeStyle: "bg-indigo-100 text-indigoMain",
         category: "custom",
         tech: "PHP, Laravel, MySQL, Bootstrap / Tailwind, cPanel / VPS",
-        context: "Demonstrasi sistem web dinamis berbasis Laravel + MySQL untuk kebutuhan pengelolaan data internal, autentikasi user, dan dashboard admin.",
+        context: "Demonstrasi sistem web dinamis berbasis Laravel + MySQL (NusaHR) untuk kebutuhan pengelolaan data SDM, autentikasi user, dan dashboard admin.",
         architecture: "Arsitektur MVC Laravel dengan database relasional MySQL, validasi form server-side, dan siap di-deploy ke cPanel atau VPS.",
         features: [
           "Dashboard admin dengan manajemen data (CRUD)",
@@ -225,8 +224,11 @@
           "Database relasional MySQL & alur bisnis custom"
         ],
         refType: "custom",
-        videoType: "youtube", // "youtube" atau "mp4"
-        videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+        videoType: "mp4",
+        videos: [
+          { label: "Video 1 (Demo Lengkap)", url: "./demo-nusahr-1.mp4" },
+          { label: "Video 2 (Demo Singkat)", url: "./demo-nusahr-2.mp4" }
+        ]
       }
     };
   </script>
@@ -242,7 +244,7 @@
           </div>
           <span class="js-brand-name font-heading font-extrabold text-lg sm:text-xl tracking-tight text-slateDark whitespace-nowrap">REZAWEB.ID</span>
         </a>
-        <!-- Menu Desktop (8 Halaman Utuh, Ringkas & Tanpa Wrap) -->
+        <!-- Menu Desktop -->
         <nav class="hidden lg:flex items-center gap-1 xl:gap-2 text-sm font-medium text-slate-600" aria-label="Navigasi Utama">
           <a href="#beranda" class="nav-link px-2.5 py-2 rounded-lg whitespace-nowrap hover:text-indigoLight hover:bg-slate-50 transition-colors">Beranda</a>
           <a href="#layanan" class="nav-link px-2.5 py-2 rounded-lg whitespace-nowrap hover:text-indigoLight hover:bg-slate-50 transition-colors">Layanan</a>
@@ -483,7 +485,6 @@
 
         <!-- View 1: Kartu Layanan -->
         <div id="service-cards-view" class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch reveal">
-          <!-- Layanan 1 -->
           <div class="h-full flex flex-col justify-between bg-white rounded-2xl p-6 border border-slate-200/90 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all">
             <div>
               <div class="flex items-center justify-between mb-4">
@@ -509,7 +510,6 @@
             </div>
           </div>
 
-          <!-- Layanan 2: Highlight -->
           <div class="h-full flex flex-col justify-between bg-gradient-to-br from-indigoDeep via-indigoMain to-indigoLight rounded-2xl p-6 text-white shadow-glow ring-2 ring-amberCta/60 hover:-translate-y-1 transition-all">
             <div>
               <div class="flex items-center justify-between mb-4">
@@ -535,7 +535,6 @@
             </div>
           </div>
 
-          <!-- Layanan 3 -->
           <div class="h-full flex flex-col justify-between bg-white rounded-2xl p-6 border border-slate-200/90 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all">
             <div>
               <div class="flex items-center justify-between mb-4">
@@ -624,7 +623,6 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
-          <!-- Tech 1: Frontend / CMS -->
           <div class="reveal h-full flex flex-col bg-white rounded-2xl p-6 border border-slate-200/90 border-t-4 border-t-indigoLight shadow-card hover:shadow-soft hover:-translate-y-1 transition-all">
             <div class="flex items-start justify-between gap-3 mb-4">
               <div class="flex items-center gap-3.5">
@@ -653,7 +651,6 @@
             </div>
           </div>
 
-          <!-- Tech 2: Backend / API -->
           <div class="reveal h-full flex flex-col bg-white rounded-2xl p-6 border border-slate-200/90 border-t-4 border-t-amberCta shadow-card hover:shadow-soft hover:-translate-y-1 transition-all">
             <div class="flex items-start justify-between gap-3 mb-4">
               <div class="flex items-center gap-3.5">
@@ -681,7 +678,6 @@
             </div>
           </div>
 
-          <!-- Tech 3: Mobile Development -->
           <div class="reveal h-full flex flex-col bg-white rounded-2xl p-6 border border-slate-200/90 border-t-4 border-t-emeraldAccent shadow-card hover:shadow-soft hover:-translate-y-1 transition-all">
             <div class="flex items-start justify-between gap-3 mb-4">
               <div class="flex items-center gap-3.5">
@@ -709,7 +705,6 @@
             </div>
           </div>
 
-          <!-- Tech 4: Database & Deployment -->
           <div class="reveal h-full flex flex-col bg-white rounded-2xl p-6 border border-slate-200/90 border-t-4 border-t-sky-500 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all">
             <div class="flex items-start justify-between gap-3 mb-4">
               <div class="flex items-center gap-3.5">
@@ -752,7 +747,6 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
-          <!-- Kartu 1 -->
           <div class="reveal h-full bg-white rounded-2xl p-6 border border-slate-200/90 border-t-4 border-t-indigoLight shadow-card hover:shadow-soft hover:-translate-y-1 transition-all flex flex-col">
             <div class="flex items-center justify-between mb-4">
               <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigoLight flex items-center justify-center shrink-0">
@@ -772,7 +766,6 @@
             </div>
           </div>
 
-          <!-- Kartu 2: Highlight -->
           <div class="reveal h-full bg-gradient-to-br from-indigoDeep via-indigoMain to-indigoLight rounded-2xl p-6 text-white shadow-glow ring-2 ring-amberCta/60 hover:-translate-y-1 transition-all flex flex-col">
             <div class="flex items-center justify-between mb-4">
               <div class="w-11 h-11 rounded-xl bg-white/15 text-amberCta flex items-center justify-center shrink-0">
@@ -792,7 +785,6 @@
             </div>
           </div>
 
-          <!-- Kartu 3 -->
           <div class="reveal h-full bg-white rounded-2xl p-6 border border-slate-200/90 border-t-4 border-t-emeraldAccent shadow-card hover:shadow-soft hover:-translate-y-1 transition-all flex flex-col">
             <div class="flex items-center justify-between mb-4">
               <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emeraldAccent flex items-center justify-center shrink-0">
@@ -812,7 +804,6 @@
             </div>
           </div>
 
-          <!-- Kartu 4 -->
           <div class="reveal h-full bg-white rounded-2xl p-6 border border-slate-200/90 border-t-4 border-t-amberCta shadow-card hover:shadow-soft hover:-translate-y-1 transition-all flex flex-col">
             <div class="flex items-center justify-between mb-4">
               <div class="w-11 h-11 rounded-xl bg-amber-50 text-amberHover flex items-center justify-center shrink-0">
@@ -832,7 +823,6 @@
             </div>
           </div>
 
-          <!-- Kartu 5 -->
           <div class="reveal h-full bg-white rounded-2xl p-6 border border-slate-200/90 border-t-4 border-t-sky-500 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all flex flex-col">
             <div class="flex items-center justify-between mb-4">
               <div class="w-11 h-11 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
@@ -852,7 +842,6 @@
             </div>
           </div>
 
-          <!-- Kartu 6 -->
           <div class="reveal h-full bg-white rounded-2xl p-6 border border-slate-200/90 border-t-4 border-t-purple-500 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all flex flex-col">
             <div class="flex items-center justify-between mb-4">
               <div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
@@ -876,135 +865,245 @@
     </section>
 
     <!-- ==================== 4. PORTOFOLIO (SHOWCASE 3 KARTU MOCKUP BROWSER) ==================== -->
-    <section id="portofolio" class="py-20 md:py-28 bg-white border-b border-slate-100">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-8 reveal">
-          <span class="text-xs font-bold uppercase tracking-wider text-indigoLight">Contoh Konsep &amp; Karya</span>
-          <h2 class="font-heading font-extrabold text-2xl sm:text-3xl md:text-4xl text-slateDark mt-2">
+    <section id="portofolio" class="py-20 md:py-28 bg-gradient-to-br from-slateDark via-indigoDeep to-[#0B1120] text-white relative overflow-hidden border-y border-white/10">
+      <!-- Dekorasi Glow Blur Halus di Sudut -->
+      <div class="absolute -top-24 -left-24 w-96 h-96 bg-amberCta/15 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-emeraldAccent/15 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[36rem] h-[36rem] bg-indigoLight/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <!-- Header Seksi Kontras Tinggi -->
+        <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-amberCta/40 text-amber-300 text-xs font-bold uppercase tracking-wider shadow-lg backdrop-blur-md">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <span>Showcase Pilihan &amp; Demo Live</span>
+          </span>
+          <h2 class="font-heading font-extrabold text-3xl sm:text-4xl md:text-[2.75rem] leading-tight text-white mt-4">
             Portofolio Pilihan
           </h2>
-          <div class="w-20 h-1.5 rounded-full bg-gradient-to-r from-indigoMain to-amberCta mx-auto mt-4"></div>
+          <p class="text-sm sm:text-base text-slate-300 mt-3 leading-relaxed">
+            Jelajahi langsung contoh website statis UMKM, company profile B2B, hingga demo sistem dinamis Laravel + MySQL yang siap diadaptasi untuk bisnis Anda.
+          </p>
+          <div class="w-24 h-1.5 rounded-full bg-gradient-to-r from-amberCta via-emeraldAccent to-indigoLight mx-auto mt-5 shadow-md"></div>
         </div>
 
-        <!-- Filter Portofolio -->
-        <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10 reveal" id="portfolio-filters">
-          <button type="button" data-pfilter="all" class="pfilter-btn px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slateDark text-white shadow-sm transition-all">Semua</button>
-          <button type="button" data-pfilter="umkm" class="pfilter-btn px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">UMKM &amp; Statis</button>
-          <button type="button" data-pfilter="b2b" class="pfilter-btn px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">B2B &amp; Layanan</button>
-          <button type="button" data-pfilter="custom" class="pfilter-btn px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">Custom Laravel</button>
+        <!-- Filter Portofolio Bergaya Glass Pill -->
+        <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-12 reveal" id="portfolio-filters">
+          <button type="button" data-pfilter="all" class="pfilter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-amberCta text-slateDark shadow-lg shadow-amberCta/25 transition-all hover:scale-105">Semua</button>
+          <button type="button" data-pfilter="umkm" class="pfilter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white/10 text-slate-200 border border-white/15 hover:bg-white/20 backdrop-blur-md transition-all">UMKM &amp; Statis</button>
+          <button type="button" data-pfilter="b2b" class="pfilter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white/10 text-slate-200 border border-white/15 hover:bg-white/20 backdrop-blur-md transition-all">B2B &amp; Layanan</button>
+          <button type="button" data-pfilter="custom" class="pfilter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white/10 text-slate-200 border border-white/15 hover:bg-white/20 backdrop-blur-md transition-all">Custom Laravel</button>
         </div>
 
-        <!-- Grid 3 Kartu Mockup Browser -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch" id="portfolio-grid">
-          <!-- Kartu 1: 2 Website -->
-          <div data-pcat="umkm" class="portfolio-card reveal bg-white rounded-2xl border border-slate-200 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all overflow-hidden flex flex-col">
-            <div class="bg-gradient-to-br from-indigoDeep via-indigoMain to-slateDark p-4 text-white">
-              <div class="flex items-center justify-between mb-4">
-                <div class="flex items-center gap-1.5">
+        <!-- Grid 3 Kartu Mockup Browser Premium -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch" id="portfolio-grid">
+          <!-- Kartu 1: Shinka Salon & Kampoeng Kuliner -->
+          <div data-pcat="umkm" class="portfolio-card reveal group bg-slate-900/75 backdrop-blur-xl rounded-3xl border border-white/15 ring-1 ring-white/5 shadow-2xl hover:border-amberCta/50 hover:shadow-glow hover:-translate-y-1.5 transition-all duration-300 overflow-hidden flex flex-col">
+            <!-- Mockup Browser macOS-style -->
+            <div class="bg-slate-950/90 border-b border-white/10 p-4">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-1.5 shrink-0">
                   <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
                   <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
                   <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
                 </div>
-                <span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-bold border border-amber-300/30">Demo / Konsep</span>
+                <div class="flex-1 bg-slate-800/90 border border-white/10 rounded-full px-3 py-1 flex items-center gap-1.5 text-[10px] font-mono text-slate-300 truncate">
+                  <i data-lucide="lock" class="w-2.5 h-2.5 text-emeraldAccent shrink-0"></i>
+                  <span class="truncate">shinka-salon.github.io</span>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-amberCta/20 text-amber-300 text-[10px] font-bold border border-amberCta/30 shrink-0">Live Demo</span>
               </div>
-              <div class="bg-white/10 border border-white/15 rounded-xl p-3.5 backdrop-blur-sm">
-                <p class="text-[10px] text-amber-300 font-bold uppercase tracking-wider">Slot 2 Website • Statis</p>
-                <p class="font-heading font-bold text-sm mt-0.5">Kampoeng Kuliner &amp; Karya Mandiri</p>
+              <!-- Mini Preview UI -->
+              <div class="rounded-2xl bg-gradient-to-br from-indigoMain via-indigoDeep to-slate-900 p-3.5 border border-white/10 relative overflow-hidden">
+                <div class="flex items-center justify-between mb-2.5">
+                  <span class="px-2 py-0.5 rounded-md bg-white/15 text-amber-300 text-[9px] font-bold uppercase tracking-wider">2 Website • UMKM</span>
+                  <span class="text-[9px] font-semibold text-emerald-300 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>Online</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="bg-white/10 rounded-xl p-2 border border-white/10">
+                    <div class="h-1.5 w-10 bg-amber-300 rounded mb-1.5"></div>
+                    <p class="text-[10px] font-bold text-white leading-tight">Shinka Salon</p>
+                    <p class="text-[8px] text-indigo-200">Profil &amp; Booking WA</p>
+                  </div>
+                  <div class="bg-white/10 rounded-xl p-2 border border-white/10">
+                    <div class="h-1.5 w-10 bg-emerald-300 rounded mb-1.5"></div>
+                    <p class="text-[10px] font-bold text-white leading-tight">Kampoeng Kuliner</p>
+                    <p class="text-[8px] text-indigo-200">Katalog Menu &amp; Order</p>
+                  </div>
+                </div>
               </div>
             </div>
-            <div class="p-5 flex-1 flex flex-col justify-between">
+
+            <!-- Konten Kartu -->
+            <div class="p-6 flex-1 flex flex-col justify-between">
               <div>
-                <h3 class="font-heading font-bold text-lg text-slateDark mb-1.5">Showcase Website #1 &amp; #2</h3>
-                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">2 contoh website statis cepat untuk katalog UMKM kuliner &amp; profil usaha lokal dengan order WhatsApp.</p>
-                <div class="flex flex-wrap gap-1.5 mb-4">
-                  <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-semibold">HTML/Tailwind</span>
-                  <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-semibold">Order WA</span>
-                  <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-semibold">GitHub Pages</span>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="text-[11px] font-bold text-amber-300 uppercase tracking-wider">UMKM &amp; Statis</span>
+                  <span class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-semibold">2 Website</span>
                 </div>
-                <div class="flex flex-wrap gap-2 mb-4">
-                  <a id="p1-web1" href="https://github.com/" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[90px] py-2 px-3 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigoMain text-xs font-bold text-center border border-indigo-100 transition-colors">Web 1 ↗</a>
-                  <a id="p1-web2" href="https://github.com/" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[90px] py-2 px-3 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigoMain text-xs font-bold text-center border border-indigo-100 transition-colors">Web 2 ↗</a>
+                <h3 class="font-heading font-extrabold text-xl text-white mb-2">Showcase Website #1 &amp; #2</h3>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">2 contoh website statis cepat untuk katalog UMKM kuliner &amp; profil usaha lokal dengan alur order WhatsApp yang rapi.</p>
+
+                <!-- Strip Nilai Jual -->
+                <div class="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-[11px] font-semibold text-emerald-300 flex items-center gap-2 mb-4">
+                  <i data-lucide="zap" class="w-3.5 h-3.5 shrink-0"></i>
+                  <span>Mobile-First • Order WA • Hosting Gratis</span>
+                </div>
+
+                <!-- Tombol Web 1 & Web 2 -->
+                <div class="grid grid-cols-2 gap-2.5 mb-5">
+                  <a id="p1-web1" href="https://muhrezaaditya182-design.github.io/shinka-salon/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-indigoLight/30 hover:bg-indigoLight text-white text-xs font-bold border border-indigoLight/50 transition-all">
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    <span>Web 1 ↗</span>
+                  </a>
+                  <a id="p1-web2" href="https://muhrezaaditya182-design.github.io/kampoeng-kuliner/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-indigoLight/30 hover:bg-indigoLight text-white text-xs font-bold border border-indigoLight/50 transition-all">
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    <span>Web 2 ↗</span>
+                  </a>
                 </div>
               </div>
-              <div class="flex gap-2 mt-auto pt-3 border-t border-slate-100">
-                <button type="button" data-action="detail" data-card="card1" class="flex-1 py-2.5 rounded-xl bg-slateDark hover:bg-slate-800 text-white text-xs font-bold transition-colors">Detail</button>
-                <button type="button" data-action="use-ref" data-card="card1" class="flex-1 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amberHover text-xs font-bold border border-amber-200 transition-colors">Pakai Referensi</button>
+
+              <!-- Footer Aksi Kartu -->
+              <div class="flex gap-2.5 mt-auto pt-4 border-t border-white/10">
+                <button type="button" data-action="detail" data-card="card1" class="flex-1 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold border border-white/15 transition-colors">Detail</button>
+                <button type="button" data-action="use-ref" data-card="card1" class="flex-1 py-2.5 rounded-xl bg-amberCta hover:bg-amberHover text-slateDark text-xs font-extrabold shadow-md transition-colors">Pakai Referensi</button>
               </div>
             </div>
           </div>
 
-          <!-- Kartu 2: 2 Website -->
-          <div data-pcat="b2b" class="portfolio-card reveal bg-white rounded-2xl border border-slate-200 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all overflow-hidden flex flex-col">
-            <div class="bg-gradient-to-br from-emerald-900 via-teal-800 to-slateDark p-4 text-white">
-              <div class="flex items-center justify-between mb-4">
-                <div class="flex items-center gap-1.5">
+          <!-- Kartu 2: PT Samudra Biru & Klinik Kesehatan Online (KKO) -->
+          <div data-pcat="b2b" class="portfolio-card reveal group bg-slate-900/75 backdrop-blur-xl rounded-3xl border border-white/15 ring-1 ring-white/5 shadow-2xl hover:border-emeraldAccent/50 hover:shadow-glow hover:-translate-y-1.5 transition-all duration-300 overflow-hidden flex flex-col">
+            <!-- Mockup Browser macOS-style -->
+            <div class="bg-slate-950/90 border-b border-white/10 p-4">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-1.5 shrink-0">
                   <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
                   <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
                   <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
                 </div>
-                <span class="px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 text-[10px] font-bold border border-emerald-300/30">Demo / Konsep</span>
+                <div class="flex-1 bg-slate-800/90 border border-white/10 rounded-full px-3 py-1 flex items-center gap-1.5 text-[10px] font-mono text-slate-300 truncate">
+                  <i data-lucide="lock" class="w-2.5 h-2.5 text-emeraldAccent shrink-0"></i>
+                  <span class="truncate">pt-samudra-biru.github.io</span>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-emeraldAccent/20 text-emerald-300 text-[10px] font-bold border border-emeraldAccent/30 shrink-0">Live Demo</span>
               </div>
-              <div class="bg-white/10 border border-white/15 rounded-xl p-3.5 backdrop-blur-sm">
-                <p class="text-[10px] text-emerald-300 font-bold uppercase tracking-wider">Slot 2 Website • B2B</p>
-                <p class="font-heading font-bold text-sm mt-0.5">PT Samudra Biru &amp; Klinik Online</p>
+              <!-- Mini Preview UI -->
+              <div class="rounded-2xl bg-gradient-to-br from-emerald-900 via-teal-900 to-slate-900 p-3.5 border border-white/10 relative overflow-hidden">
+                <div class="flex items-center justify-between mb-2.5">
+                  <span class="px-2 py-0.5 rounded-md bg-white/15 text-emerald-300 text-[9px] font-bold uppercase tracking-wider">2 Website • B2B</span>
+                  <span class="text-[9px] font-semibold text-emerald-300 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>Online</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="bg-white/10 rounded-xl p-2 border border-white/10">
+                    <div class="h-1.5 w-10 bg-sky-300 rounded mb-1.5"></div>
+                    <p class="text-[10px] font-bold text-white leading-tight">PT Samudra Biru</p>
+                    <p class="text-[8px] text-teal-200">Company Profile</p>
+                  </div>
+                  <div class="bg-white/10 rounded-xl p-2 border border-white/10">
+                    <div class="h-1.5 w-10 bg-emerald-300 rounded mb-1.5"></div>
+                    <p class="text-[10px] font-bold text-white leading-tight">Klinik KKO</p>
+                    <p class="text-[8px] text-teal-200">Layanan Kesehatan</p>
+                  </div>
+                </div>
               </div>
             </div>
-            <div class="p-5 flex-1 flex flex-col justify-between">
+
+            <!-- Konten Kartu -->
+            <div class="p-6 flex-1 flex flex-col justify-between">
               <div>
-                <h3 class="font-heading font-bold text-lg text-slateDark mb-1.5">Showcase Website #3 &amp; #4</h3>
-                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">2 contoh website profil B2B &amp; layanan dengan navigasi rapi, penawaran tegas, dan siap domain kustom.</p>
-                <div class="flex flex-wrap gap-1.5 mb-4">
-                  <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-semibold">Company Profile</span>
-                  <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-semibold">SEO Dasar</span>
-                  <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-semibold">Domain .com</span>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="text-[11px] font-bold text-emerald-300 uppercase tracking-wider">B2B &amp; Layanan</span>
+                  <span class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-semibold">2 Website</span>
                 </div>
-                <div class="flex flex-wrap gap-2 mb-4">
-                  <a id="p2-web3" href="https://github.com/" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[90px] py-2 px-3 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold text-center border border-emerald-100 transition-colors">Web 3 ↗</a>
-                  <a id="p2-web4" href="https://github.com/" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[90px] py-2 px-3 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold text-center border border-emerald-100 transition-colors">Web 4 ↗</a>
+                <h3 class="font-heading font-extrabold text-xl text-white mb-2">Showcase Website #3 &amp; #4</h3>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">2 contoh website profil B2B &amp; layanan dengan navigasi rapi, penawaran tegas, dan siap disambungkan domain kustom.</p>
+
+                <!-- Strip Nilai Jual -->
+                <div class="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-[11px] font-semibold text-teal-300 flex items-center gap-2 mb-4">
+                  <i data-lucide="building-2" class="w-3.5 h-3.5 shrink-0"></i>
+                  <span>Multi-Halaman • B2B • SEO Dasar</span>
+                </div>
+
+                <!-- Tombol Web 1 & Web 2 -->
+                <div class="grid grid-cols-2 gap-2.5 mb-5">
+                  <a id="p2-web3" href="https://muhrezaaditya182-design.github.io/PT-samudra-biru" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-emeraldAccent/25 hover:bg-emeraldAccent hover:text-slateDark text-emerald-200 text-xs font-bold border border-emeraldAccent/40 transition-all">
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    <span>Web 1 ↗</span>
+                  </a>
+                  <a id="p2-web4" href="https://muhrezaaditya182-design.github.io/KKO/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-emeraldAccent/25 hover:bg-emeraldAccent hover:text-slateDark text-emerald-200 text-xs font-bold border border-emeraldAccent/40 transition-all">
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    <span>Web 2 ↗</span>
+                  </a>
                 </div>
               </div>
-              <div class="flex gap-2 mt-auto pt-3 border-t border-slate-100">
-                <button type="button" data-action="detail" data-card="card2" class="flex-1 py-2.5 rounded-xl bg-slateDark hover:bg-slate-800 text-white text-xs font-bold transition-colors">Detail</button>
-                <button type="button" data-action="use-ref" data-card="card2" class="flex-1 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amberHover text-xs font-bold border border-amber-200 transition-colors">Pakai Referensi</button>
+
+              <!-- Footer Aksi Kartu -->
+              <div class="flex gap-2.5 mt-auto pt-4 border-t border-white/10">
+                <button type="button" data-action="detail" data-card="card2" class="flex-1 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold border border-white/15 transition-colors">Detail</button>
+                <button type="button" data-action="use-ref" data-card="card2" class="flex-1 py-2.5 rounded-xl bg-amberCta hover:bg-amberHover text-slateDark text-xs font-extrabold shadow-md transition-colors">Pakai Referensi</button>
               </div>
             </div>
           </div>
 
-          <!-- Kartu 3: Video Projek Laravel -->
-          <div data-pcat="custom" class="portfolio-card reveal bg-white rounded-2xl border border-slate-200 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all overflow-hidden flex flex-col">
-            <div class="bg-gradient-to-br from-indigo-950 via-purple-900 to-slateDark p-4 text-white">
-              <div class="flex items-center justify-between mb-4">
-                <div class="flex items-center gap-1.5">
+          <!-- Kartu 3: Video Projek Laravel (NusaHR - 2 Video) -->
+          <div data-pcat="custom" class="portfolio-card reveal group bg-slate-900/75 backdrop-blur-xl rounded-3xl border border-white/15 ring-1 ring-white/5 shadow-2xl hover:border-purple-400/60 hover:shadow-glow hover:-translate-y-1.5 transition-all duration-300 overflow-hidden flex flex-col">
+            <!-- Mockup Browser macOS-style + Thumbnail Video -->
+            <div class="bg-slate-950/90 border-b border-white/10 p-4">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-1.5 shrink-0">
                   <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
                   <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
                   <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
                 </div>
-                <span class="px-2.5 py-0.5 rounded-full bg-indigo-400/20 text-indigo-200 text-[10px] font-bold border border-indigo-300/30">Proyek Klien</span>
-              </div>
-              <button type="button" data-action="play-video" class="w-full bg-white/10 hover:bg-white/20 border border-white/15 rounded-xl p-3.5 backdrop-blur-sm text-left flex items-center justify-between transition-colors">
-                <div>
-                  <p class="text-[10px] text-amber-300 font-bold uppercase tracking-wider">Video Demo • Dinamis</p>
-                  <p class="font-heading font-bold text-sm mt-0.5">Sistem Web Laravel + MySQL</p>
+                <div class="flex-1 bg-slate-800/90 border border-white/10 rounded-full px-3 py-1 flex items-center gap-1.5 text-[10px] font-mono text-slate-300 truncate">
+                  <i data-lucide="server" class="w-2.5 h-2.5 text-purple-400 shrink-0"></i>
+                  <span class="truncate">nusahr.app</span>
                 </div>
-                <span class="w-9 h-9 rounded-full bg-amberCta text-slateDark flex items-center justify-center shrink-0 shadow-md">
-                  <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                <span class="px-2 py-0.5 rounded-full bg-purple-500/25 text-purple-200 text-[10px] font-bold border border-purple-400/40 shrink-0">2 Video Demo</span>
+              </div>
+              <!-- Thumbnail Video Gelap dengan Tombol Play Besar Pulse -->
+              <button type="button" data-action="play-video" data-video-idx="0" aria-label="Putar Video Demo NusaHR" class="w-full rounded-2xl bg-gradient-to-br from-purple-950 via-indigo-950 to-slate-950 p-4 border border-purple-400/25 relative overflow-hidden flex flex-col items-center justify-center min-h-[104px] group/vid hover:border-amberCta/60 transition-all">
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(245,158,11,0.18),transparent_65%)] pointer-events-none"></div>
+                <span class="relative z-10 w-12 h-12 rounded-full bg-amberCta text-slateDark flex items-center justify-center shadow-xl shadow-amberCta/30 group-hover/vid:scale-110 transition-transform animate-pulse">
+                  <i data-lucide="play" class="w-5 h-5 fill-current ml-0.5"></i>
                 </span>
+                <p class="relative z-10 text-[10px] font-bold text-amber-300 uppercase tracking-wider mt-2">Klik untuk Putar Demo</p>
               </button>
             </div>
-            <div class="p-5 flex-1 flex flex-col justify-between">
+
+            <!-- Konten Kartu -->
+            <div class="p-6 flex-1 flex flex-col justify-between">
               <div>
-                <h3 class="font-heading font-bold text-lg text-slateDark mb-1.5">Video Projek Laravel</h3>
-                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">Demo sistem dinamis Laravel + MySQL dengan dashboard admin, login user, dan manajemen data terstruktur.</p>
-                <div class="flex flex-wrap gap-1.5 mb-4">
-                  <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-semibold">Laravel</span>
-                  <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-semibold">MySQL</span>
-                  <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-semibold">Dashboard Admin</span>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="text-[11px] font-bold text-purple-300 uppercase tracking-wider">Custom Laravel</span>
+                  <span class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-semibold">Proyek Klien</span>
                 </div>
-                <button type="button" data-action="play-video" class="w-full py-2 px-3 rounded-lg bg-purple-50 hover:bg-purple-100 text-indigoMain text-xs font-bold text-center border border-purple-100 mb-4 transition-colors">▶ Putar Video Demo</button>
+                <h3 class="font-heading font-extrabold text-xl text-white mb-2">Video Projek Laravel</h3>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">Demo sistem dinamis NusaHR (Laravel + MySQL) dengan dashboard admin, login user, dan manajemen data SDM terstruktur.</p>
+
+                <!-- Strip Nilai Jual -->
+                <div class="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-[11px] font-semibold text-purple-300 flex items-center gap-2 mb-4">
+                  <i data-lucide="database" class="w-3.5 h-3.5 shrink-0"></i>
+                  <span>Laravel + MySQL • CRUD • Dashboard</span>
+                </div>
+
+                <!-- Tombol Video 1 & Video 2 -->
+                <div class="grid grid-cols-2 gap-2.5 mb-5">
+                  <button type="button" data-action="play-video" data-video-idx="0" class="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-purple-500/25 hover:bg-purple-500 text-white text-xs font-bold border border-purple-400/40 transition-all">
+                    <i data-lucide="play-circle" class="w-3.5 h-3.5"></i>
+                    <span>Video 1</span>
+                  </button>
+                  <button type="button" data-action="play-video" data-video-idx="1" class="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-purple-500/25 hover:bg-purple-500 text-white text-xs font-bold border border-purple-400/40 transition-all">
+                    <i data-lucide="play-circle" class="w-3.5 h-3.5"></i>
+                    <span>Video 2</span>
+                  </button>
+                </div>
               </div>
-              <div class="flex gap-2 mt-auto pt-3 border-t border-slate-100">
-                <button type="button" data-action="detail" data-card="card3" class="flex-1 py-2.5 rounded-xl bg-slateDark hover:bg-slate-800 text-white text-xs font-bold transition-colors">Detail</button>
-                <button type="button" data-action="use-ref" data-card="card3" class="flex-1 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amberHover text-xs font-bold border border-amber-200 transition-colors">Pakai Referensi</button>
+
+              <!-- Footer Aksi Kartu -->
+              <div class="flex gap-2.5 mt-auto pt-4 border-t border-white/10">
+                <button type="button" data-action="detail" data-card="card3" class="flex-1 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold border border-white/15 transition-colors">Detail</button>
+                <button type="button" data-action="use-ref" data-card="card3" class="flex-1 py-2.5 rounded-xl bg-amberCta hover:bg-amberHover text-slateDark text-xs font-extrabold shadow-md transition-colors">Pakai Referensi</button>
               </div>
             </div>
           </div>
@@ -1117,7 +1216,7 @@
             <a href="#" data-wa-msg="Halo REZAWEB.ID, saya tertarik paket Website Company Profile (mulai Rp 1.500.000)." class="js-wa-link mt-auto w-full py-3 rounded-xl bg-amberCta hover:bg-amberHover text-slateDark font-heading font-bold text-sm text-center shadow-sm transition-colors">Pesan Paket Ini</a>
           </div>
 
-          <!-- Paket 5: Toko Online (Katalog Lengkap) -->
+          <!-- Paket 5: Toko Online -->
           <div data-category="bisnis" class="pricing-card h-full flex flex-col justify-between bg-white rounded-2xl p-6 border border-slate-200/90 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all">
             <div>
               <div class="flex items-center justify-between gap-2 mb-3">
@@ -1138,7 +1237,7 @@
             <a href="#" data-wa-msg="Halo REZAWEB.ID, saya tertarik paket Website Katalog Lengkap (mulai Rp 2.000.000)." class="js-wa-link mt-auto w-full py-3 rounded-xl bg-amberCta hover:bg-amberHover text-slateDark font-heading font-bold text-sm text-center shadow-sm transition-colors">Pesan Paket Ini</a>
           </div>
 
-          <!-- Paket 6: Website & Aplikasi Custom -->
+          <!-- Paket 6: Web Custom -->
           <div data-category="bisnis" class="pricing-card h-full flex flex-col justify-between bg-white rounded-2xl p-6 border border-slate-200/90 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all">
             <div>
               <div class="flex items-center justify-between gap-2 mb-3">
@@ -1159,7 +1258,7 @@
             <a href="#" data-wa-msg="Halo REZAWEB.ID, saya ingin diskusi proyek Web Custom (mulai Rp 3.000.000)." class="js-wa-link mt-auto w-full py-3 rounded-xl bg-amberCta hover:bg-amberHover text-slateDark font-heading font-bold text-sm text-center shadow-sm transition-colors">Diskusi Proyek Custom</a>
           </div>
 
-          <!-- Add-On 1: GitHub Pages + Setup Domain Kustom -->
+          <!-- Add-On 1 -->
           <div data-category="addon" class="pricing-card md:col-span-2 h-full bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/90 border-t-4 border-t-indigoLight shadow-card hover:shadow-soft hover:-translate-y-1 transition-all flex flex-col justify-between">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
@@ -1167,18 +1266,10 @@
                   <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigoLight flex items-center justify-center shrink-0">
                     <i data-lucide="globe" class="w-5 h-5"></i>
                   </div>
-                <p id="est-price" class="font-heading font-extrabold text-2xl sm:text-3xl text-white tabular-nums">Rp 750.000 – Rp 950.000</p>
-                <p id="est-days" class="text-xs sm:text-sm text-indigo-200 mt-1.5">Estimasi durasi: 4–6 hari kerja</p>
-
-                <!-- Rincian Komponen Biaya -->
-                <div id="est-breakdown" class="mt-4 pt-3 border-t border-white/15 space-y-1.5 text-xs text-indigo-100">
-                  <div class="flex justify-between gap-3"><span>Jasa Pembuatan &amp; Fitur:</span><strong id="bd-base" class="text-white tabular-nums">Rp 750.000 – Rp 950.000</strong></div>
-                  <div class="flex justify-between gap-3"><span>Opsi Domain / Hosting:</span><strong id="bd-domain" class="text-emerald-300 tabular-nums">Rp 0 (Gratis)</strong></div>
-                  <div class="flex justify-between gap-3 pt-1.5 border-t border-white/10 text-amber-200"><span>Skema DP 50% Awal:</span><strong id="bd-dp" class="text-amber-300 tabular-nums">± Rp 375.000</strong></div>
+                  <span class="inline-block px-2.5 py-1 rounded-full bg-indigo-50 text-indigoMain text-[11px] font-bold">Add-On &amp; Deployment</span>
                 </div>
                 <span class="text-xs font-semibold text-emeraldAccent bg-emerald-50 px-2.5 py-1 rounded-full">Estimasi 1 hari kerja</span>
               </div>
-
               <h3 class="font-heading font-bold text-xl text-slateDark mb-2">GitHub Pages + Setup Domain Kustom</h3>
               <p class="text-sm text-slate-600 leading-relaxed mb-4">Konfigurasi upload website statis ke GitHub Pages, penyambungan DNS domain kustom (<span class="font-mono text-xs font-semibold text-slateDark">.com / .id / .my.id</span>), serta aktivasi SSL (HTTPS) otomatis. Biaya sewa domain tahunan dibayarkan langsung oleh klien ke registrar resmi.</p>
               <ul class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs text-slate-600 mb-6">
@@ -1193,7 +1284,7 @@
             </div>
           </div>
 
-          <!-- Add-On 2: Hosting / cPanel / VPS & Revisi -->
+          <!-- Add-On 2 -->
           <div data-category="addon" class="pricing-card h-full bg-white rounded-2xl p-6 border border-slate-200/90 border-t-4 border-t-amberCta shadow-card hover:shadow-soft hover:-translate-y-1 transition-all flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2 mb-4">
@@ -1260,7 +1351,6 @@
           </div>
         </div>
 
-        <!-- Ringkasan Transparan Paket Statis vs Dinamis -->
         <div class="mt-10 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/90 shadow-card flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5 reveal">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1">
             <div class="flex items-start gap-3">
@@ -1292,7 +1382,6 @@
     <!-- ==================== 6. ALUR PENGERJAAN & FAQ ==================== -->
     <section id="alur-faq" class="py-20 md:py-28 bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Timeline 4 Langkah -->
         <div class="text-center max-w-3xl mx-auto mb-14 reveal">
           <span class="text-xs font-bold uppercase tracking-wider text-indigoLight">Terstruktur &amp; Transparan</span>
           <h2 class="font-heading font-extrabold text-2xl sm:text-3xl md:text-4xl text-slateDark mt-2">
@@ -1303,11 +1392,9 @@
         </div>
 
         <div class="relative mb-16">
-          <!-- Garis penghubung horizontal khusus desktop -->
           <div class="hidden lg:block absolute top-11 left-12 right-12 h-0.5 bg-gradient-to-r from-indigoMain via-amberCta to-emeraldAccent opacity-25 pointer-events-none"></div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10 items-stretch">
-            <!-- Step 1 -->
             <div class="reveal h-full flex flex-col justify-between bg-white rounded-2xl p-6 border border-slate-200 border-t-4 border-t-indigoMain shadow-card hover:shadow-soft hover:-translate-y-1 transition-all">
               <div>
                 <div class="flex items-center justify-between mb-4">
@@ -1322,7 +1409,6 @@
               <p class="text-xs text-slate-500 pt-3 border-t border-slate-100 mt-auto"><strong class="text-slateDark">Output:</strong> Scope &amp; jadwal disepakati</p>
             </div>
 
-            <!-- Step 2 -->
             <div class="reveal h-full flex flex-col justify-between bg-white rounded-2xl p-6 border border-slate-200 border-t-4 border-t-amberCta shadow-card hover:shadow-soft hover:-translate-y-1 transition-all">
               <div>
                 <div class="flex items-center justify-between mb-4">
@@ -1337,7 +1423,6 @@
               <p class="text-xs text-slate-500 pt-3 border-t border-slate-100 mt-auto"><strong class="text-slateDark">Output:</strong> Link preview progres</p>
             </div>
 
-            <!-- Step 3 -->
             <div class="reveal h-full flex flex-col justify-between bg-white rounded-2xl p-6 border border-slate-200 border-t-4 border-t-emeraldAccent shadow-card hover:shadow-soft hover:-translate-y-1 transition-all">
               <div>
                 <div class="flex items-center justify-between mb-4">
@@ -1352,7 +1437,6 @@
               <p class="text-xs text-slate-500 pt-3 border-t border-slate-100 mt-auto"><strong class="text-slateDark">Output:</strong> Finalisasi siap online</p>
             </div>
 
-            <!-- Step 4 -->
             <div class="reveal h-full flex flex-col justify-between bg-white rounded-2xl p-6 border border-slate-200 border-t-4 border-t-slateDark shadow-card hover:shadow-soft hover:-translate-y-1 transition-all">
               <div>
                 <div class="flex items-center justify-between mb-4">
@@ -1432,7 +1516,6 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start reveal">
-          <!-- Kolom Kiri: Form & Kalkulator -->
           <div class="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 border-t-4 border-t-indigoLight shadow-card">
             <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-100">
               <h3 class="font-heading font-bold text-lg text-slateDark flex items-center gap-2">
@@ -1447,7 +1530,6 @@
               </button>
             </div>
 
-            <!-- Opsional Nama & Usaha -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
               <div>
                 <label for="brief-name" class="block text-xs font-bold text-slate-700 mb-1.5">Nama Anda <span class="text-slate-400 font-normal">(opsional)</span></label>
@@ -1520,7 +1602,6 @@
             </div>
           </div>
 
-          <!-- Kolom Kanan: Hasil Estimasi & Kontak Langsung -->
           <div class="lg:col-span-5 space-y-5 lg:sticky lg:top-24">
             <div class="bg-gradient-to-br from-indigoDeep via-indigoMain to-slateDark rounded-2xl p-6 sm:p-7 text-white shadow-glow relative overflow-hidden">
               <div class="absolute -top-10 -right-10 w-36 h-36 bg-amberCta/15 rounded-full blur-2xl pointer-events-none"></div>
@@ -1531,14 +1612,13 @@
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>Real-time
                   </span>
                 </div>
-                <p id="est-price" class="font-heading font-extrabold text-2xl sm:text-3xl text-white tabular-nums">Rp 950.000 – Rp 1.150.000</p>
+                <p id="est-price" class="font-heading font-extrabold text-2xl sm:text-3xl text-white tabular-nums">Rp 750.000 – Rp 950.000</p>
                 <p id="est-days" class="text-xs sm:text-sm text-indigo-200 mt-1.5">Estimasi durasi: 4–6 hari kerja</p>
 
-                <!-- Rincian Komponen Biaya -->
                 <div id="est-breakdown" class="mt-4 pt-3 border-t border-white/15 space-y-1.5 text-xs text-indigo-100">
-                  <div class="flex justify-between gap-3"><span>Jasa Pembuatan &amp; Fitur:</span><strong id="bd-base" class="text-white tabular-nums">Rp 950.000 – Rp 1.150.000</strong></div>
+                  <div class="flex justify-between gap-3"><span>Jasa Pembuatan &amp; Fitur:</span><strong id="bd-base" class="text-white tabular-nums">Rp 750.000 – Rp 950.000</strong></div>
                   <div class="flex justify-between gap-3"><span>Opsi Domain / Hosting:</span><strong id="bd-domain" class="text-emerald-300 tabular-nums">Rp 0 (Gratis)</strong></div>
-                  <div class="flex justify-between gap-3 pt-1.5 border-t border-white/10 text-amber-200"><span>Skema DP 50% Awal:</span><strong id="bd-dp" class="text-amber-300 tabular-nums">± Rp 475.000</strong></div>
+                  <div class="flex justify-between gap-3 pt-1.5 border-t border-white/10 text-amber-200"><span>Skema DP 50% Awal:</span><strong id="bd-dp" class="text-amber-300 tabular-nums">± Rp 375.000</strong></div>
                 </div>
 
                 <p class="text-[11px] text-indigo-200/90 leading-relaxed mt-3 pt-3 border-t border-white/15">
@@ -1678,16 +1758,16 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL PEMUTAR VIDEO LARAVEL ==================== -->
+  <!-- ==================== MODAL PEMUTAR VIDEO LARAVEL (2 VIDEO) ==================== -->
   <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slateDark/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
     <div class="bg-slateDark rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl border border-slate-700 relative">
       <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-700/80">
-        <h3 id="video-modal-title" class="font-heading font-bold text-sm sm:text-base text-white">Video Demo Projek Laravel</h3>
+        <h3 id="video-modal-title" class="font-heading font-bold text-sm sm:text-base text-white">Video Demo Projek Laravel — NusaHR</h3>
         <button type="button" data-action="close-video" aria-label="Tutup Video" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-colors">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
-      <div id="video-container" class="aspect-video w-full bg-black flex items-center justify-center"></div>
+      <div id="video-container" class="w-full bg-black flex flex-col"></div>
     </div>
   </div>
 
@@ -1696,10 +1776,9 @@
     Ringkasan brief berhasil disalin!
   </div>
 
-  <!-- ==================== VANILLA JAVASCRIPT (EVENT DELEGATION BERSIH) ==================== -->
+  <!-- ==================== VANILLA JAVASCRIPT ==================== -->
   <script>
     (() => {
-      // Inisialisasi ikon Lucide
       if (window.lucide) lucide.createIcons();
 
       // 1. Terapkan BRAND_CONFIG & URL Portofolio
@@ -1773,7 +1852,7 @@
         });
       }
 
-      // 5. Filter Pricelist (Event Delegation)
+      // 5. Filter Pricelist
       const pricingGrid = document.getElementById('pricing-grid');
       document.getElementById('pricing-filters').addEventListener('click', e => {
         const btn = e.target.closest('.filter-btn');
@@ -1797,7 +1876,7 @@
         });
       });
 
-      // 6. Filter Portofolio (Event Delegation)
+      // 6. Filter Portofolio
       const portfolioGrid = document.getElementById('portfolio-grid');
       const portfolioFilters = document.getElementById('portfolio-filters');
       if (portfolioFilters && portfolioGrid) {
@@ -1806,11 +1885,11 @@
           if (!btn) return;
           const filter = btn.getAttribute('data-pfilter');
           document.querySelectorAll('.pfilter-btn').forEach(b => {
-            b.classList.remove('bg-slateDark', 'text-white', 'shadow-sm');
-            b.classList.add('bg-slate-100', 'text-slate-600');
+            b.classList.remove('bg-amberCta', 'text-slateDark', 'shadow-lg', 'shadow-amberCta/25');
+            b.classList.add('bg-white/10', 'text-slate-200', 'border', 'border-white/15');
           });
-          btn.classList.add('bg-slateDark', 'text-white', 'shadow-sm');
-          btn.classList.remove('bg-slate-100', 'text-slate-600');
+          btn.classList.add('bg-amberCta', 'text-slateDark', 'shadow-lg', 'shadow-amberCta/25');
+          btn.classList.remove('bg-white/10', 'text-slate-200', 'border', 'border-white/15');
 
           portfolioGrid.querySelectorAll('.portfolio-card').forEach(card => {
             const show = filter === 'all' || card.getAttribute('data-pcat') === filter;
@@ -1824,7 +1903,7 @@
         });
       }
 
-      // 7. Modal Portofolio, Video & Use Reference (Event Delegation)
+      // 7. Modal Portofolio, Video (2 Video MP4) & Use Reference
       const portfolioModal = document.getElementById('portfolio-modal');
       const videoModal = document.getElementById('video-modal');
       const videoContainer = document.getElementById('video-container');
@@ -1861,7 +1940,10 @@
             linksBox.innerHTML += `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[140px] py-2 px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigoMain text-xs font-bold text-center border border-indigo-200 transition-colors">Buka ${l.label}: ${l.name}</a>`;
           });
         } else if (cardKey === 'card3') {
-          linksBox.innerHTML = `<button type="button" data-action="play-video" class="w-full py-2 px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigoMain text-xs font-bold text-center border border-indigo-200 transition-colors">Putar Video Demo Laravel</button>`;
+          linksBox.innerHTML = `
+            <button type="button" data-action="play-video" data-video-idx="0" class="flex-1 min-w-[140px] py-2 px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigoMain text-xs font-bold text-center border border-indigo-200 transition-colors">▶ Video 1 (Demo Lengkap)</button>
+            <button type="button" data-action="play-video" data-video-idx="1" class="flex-1 min-w-[140px] py-2 px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigoMain text-xs font-bold text-center border border-indigo-200 transition-colors">▶ Video 2 (Demo Singkat)</button>
+          `;
         }
 
         const msg = `Halo ${BRAND_CONFIG.brandName}, saya tertarik konsep portofolio "${item.title}".`;
@@ -1870,24 +1952,55 @@
         portfolioModal.classList.add('flex');
       };
 
-      const openVideoModal = () => {
+      const openVideoModal = (activeIndex = 0) => {
         const data = PORTFOLIO_DATA.card3;
+        const list = data.videos || [{ label: "Video Demo", url: data.videoUrl }];
+        const current = list[activeIndex] || list[0];
+
         document.getElementById('video-modal-title').textContent = data.title;
-        videoContainer.innerHTML = data.videoType === 'mp4'
-          ? `<video src="${data.videoUrl}" controls autoplay class="w-full h-full object-contain"></video>`
-          : `<iframe src="${data.videoUrl}?autoplay=1" title="${data.title}" class="w-full h-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+
+        const tabsHtml = list.length > 1
+          ? `<div class="flex flex-wrap gap-2 p-2.5 bg-slate-900 border-b border-slate-700/80">
+              ${list.map((v, idx) => `
+                <button type="button" data-video-idx="${idx}"
+                  class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors ${
+                    idx === activeIndex
+                      ? 'bg-amberCta text-slateDark'
+                      : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                  }">
+                  ${v.label}
+                </button>
+              `).join('')}
+            </div>`
+          : '';
+
+        videoContainer.className = "w-full bg-black flex flex-col";
+        videoContainer.innerHTML = `
+          ${tabsHtml}
+          <div class="aspect-video w-full bg-black flex items-center justify-center relative">
+            <video src="${current.url}" controls autoplay class="w-full h-full object-contain"></video>
+          </div>
+        `;
+
+        videoContainer.querySelectorAll('[data-video-idx]').forEach(btn => {
+          btn.addEventListener('click', () => openVideoModal(parseInt(btn.getAttribute('data-video-idx'), 10)));
+        });
+
         videoModal.classList.remove('hidden');
         videoModal.classList.add('flex');
       };
 
-      // Delegasi aksi global klik
       document.addEventListener('click', e => {
         const actionEl = e.target.closest('[data-action]');
         if (actionEl) {
           const action = actionEl.getAttribute('data-action');
           const cardKey = actionEl.getAttribute('data-card');
           if (action === 'detail') openPortfolioDetail(cardKey);
-          if (action === 'play-video') { closePortfolioModal(); openVideoModal(); }
+          if (action === 'play-video') {
+            const idx = parseInt(actionEl.getAttribute('data-video-idx') || '0', 10);
+            closePortfolioModal();
+            openVideoModal(idx);
+          }
           if (action === 'close-modal') closePortfolioModal();
           if (action === 'close-video') closeVideoModal();
           if (action === 'use-ref') {
@@ -1911,7 +2024,7 @@
         }
       });
 
-      // 8. Accordion FAQ (Event Delegation)
+      // 8. Accordion FAQ
       document.getElementById('faq-list').addEventListener('click', e => {
         const btn = e.target.closest('.faq-toggle');
         if (!btn) return;
@@ -1953,7 +2066,6 @@
         if (type === 'compro') { baseMin = 1500000; baseMax = 1900000; days = '7–10 hari kerja'; }
         if (type === 'custom') { baseMin = 3000000; baseMax = 4500000; days = '14–21+ hari kerja'; }
 
-        // Sinkronisasi fitur bawaan Katalog UMKM (tidak ditagih dua kali)
         if (type === 'umkm') {
           calcWa.checked = true;
           calcWa.disabled = true;
@@ -1970,7 +2082,6 @@
         if (calcWa.checked && type === 'landing') { baseMin += 100000; baseMax += 150000; }
         if (calcCopy.checked) { baseMin += 150000; baseMax += 250000; }
 
-        // Domain .my.id gratis tahun ke-1 khusus paket Best Seller UMKM
         let domainCost = domainInfo.cost;
         let domainNote = domainInfo.note;
         if (type === 'umkm' && domainKey === 'myid') {
@@ -2051,7 +2162,7 @@
         toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
       });
 
-      // 10. Scroll Reveal & Counter Beranimasi (Sekali jalan, anti-stuck)
+      // 10. Scroll Reveal & Counter Beranimasi
       const observer = new IntersectionObserver(entries => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
