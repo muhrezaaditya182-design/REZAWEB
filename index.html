@@ -6,6 +6,18 @@
   <title>REZAWEB.ID — Jasa Pembuatan Website UMKM &amp; Bisnis Modern</title>
   <meta name="description" content="REZAWEB.ID adalah studio jasa pembuatan website di Makassar. Spesialis website katalog UMKM, landing page, company profile, dan sistem custom dengan alur order WhatsApp rapi." />
 
+  <!-- Open Graph / Twitter Card SEO -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://muhrezaaditya182-design.github.io/REZAWEB/" />
+  <meta property="og:title" content="REZAWEB.ID — Jasa Pembuatan Website UMKM &amp; Bisnis Modern" />
+  <meta property="og:description" content="Website katalog UMKM, landing page, company profile, dan sistem custom dengan alur order WhatsApp rapi tanpa potongan komisi aplikasi." />
+  <meta property="og:image" content="https://placehold.co/1200x630/1E1B4B/F59E0B?text=REZAWEB.ID" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://muhrezaaditya182-design.github.io/REZAWEB/" />
+  <meta name="twitter:title" content="REZAWEB.ID — Jasa Pembuatan Website UMKM &amp; Bisnis Modern" />
+  <meta name="twitter:description" content="Website katalog UMKM, landing page, company profile, dan sistem custom dengan alur order WhatsApp rapi." />
+  <meta name="twitter:image" content="https://placehold.co/1200x630/1E1B4B/F59E0B?text=REZAWEB.ID" />
+
   <!-- Google Fonts: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -66,7 +78,20 @@
       background-size: 28px 28px, 56px 56px, 56px 56px;
     }
 
-    /* Animasi scroll-reveal GPU-only (transform + opacity) dengan fallback anti-stuck */
+    /* Scroll Progress Bar di bagian atas navbar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, #4338CA, #F59E0B, #10B981);
+      transition: width 0.08s linear;
+      pointer-events: none;
+    }
+
+    /* Animasi scroll-reveal GPU-only (transform + opacity) */
     .reveal {
       opacity: 0;
       transform: translate3d(0, 18px, 0);
@@ -99,6 +124,92 @@
     .animate-float { animation: floatSlow 5s ease-in-out infinite; }
     .animate-float-delayed { animation: floatDelayed 6s ease-in-out infinite 0.8s; }
 
+    /* Animasi Teks Gradien Berjalan */
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .animate-gradient-text {
+      background-size: 200% auto;
+      animation: gradientShift 5s ease infinite;
+    }
+
+    /* Animasi Ambient Blob Glow */
+    @keyframes blobDrift {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      33% { transform: translate3d(18px, -14px, 0) scale(1.06); }
+      66% { transform: translate3d(-14px, 12px, 0) scale(0.96); }
+    }
+    .ambient-blob {
+      animation: blobDrift 12s ease-in-out infinite;
+      will-change: transform;
+    }
+    .ambient-blob-delay {
+      animation: blobDrift 15s ease-in-out infinite reverse;
+      will-change: transform;
+    }
+
+    /* Efek Shimmer Sweep untuk Tombol CTA Utama */
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-shimmer::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: skewX(-20deg);
+      animation: shimmerSweep 3.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes shimmerSweep {
+      0%, 55% { left: -100%; }
+      100% { left: 160%; }
+    }
+
+    /* Animasi Typing Caret pada blok kode Hero */
+    .code-caret {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      background-color: #34D399;
+      margin-left: 2px;
+      vertical-align: middle;
+      animation: caretBlink 1s step-end infinite;
+    }
+    @keyframes caretBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* Garis penghubung timeline beranimasi di Alur Pengerjaan */
+    .timeline-connector {
+      background: linear-gradient(90deg, #312E81, #F59E0B, #10B981, #312E81);
+      background-size: 200% 100%;
+      animation: gradientShift 4s linear infinite;
+    }
+
+    /* Animasi Hover interaktif kartu Alur Pengerjaan */
+    .step-card {
+      position: relative;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    .step-card:hover {
+      transform: translate3d(0, -6px, 0);
+      box-shadow: 0 18px 40px -12px rgba(49, 46, 129, 0.16);
+    }
+    .step-card:hover .step-icon {
+      transform: scale(1.12) rotate(-6deg);
+    }
+    .step-icon {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
     /* Pulse halus untuk tombol Floating WhatsApp */
     @keyframes waPulse {
       0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); }
@@ -114,6 +225,13 @@
       -webkit-backdrop-filter: blur(12px);
       box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
       border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+    }
+
+    /* Active nav link saat di-scroll */
+    .nav-link.active {
+      color: #4338CA;
+      background-color: #EEF2FF;
+      font-weight: 700;
     }
 
     /* Transisi halus accordion FAQ */
@@ -149,7 +267,9 @@
         transform: none !important;
         transition: none !important;
       }
-      .animate-float, .animate-float-delayed, .wa-pulse, .filter-animate {
+      .animate-float, .animate-float-delayed, .wa-pulse, .filter-animate,
+      .code-caret, .timeline-connector, .btn-shimmer::after,
+      .animate-gradient-text, .ambient-blob, .ambient-blob-delay {
         animation: none !important;
       }
       * {
@@ -159,6 +279,8 @@
   </style>
 </head>
 <body class="bg-white text-slate-700 font-sans antialiased selection:bg-amberCta/30 selection:text-slateDark">
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
 
   <!-- ==================== KONFIGURASI TERPUSAT ==================== -->
   <script>
@@ -206,7 +328,7 @@
         ],
         refType: "compro",
         links: [
-          { label: "Web 1", name: "PT Samudra Biru", url: "https://muhrezaaditya182-design.github.io/PT-samudra-biru" },
+          { label: "Web 1", name: "PT Samudra Biru", url: "https://muhrezaaditya182-design.github.io/PT-samudra-biru/" },
           { label: "Web 2", name: "Klinik Kesehatan Online (KKO)", url: "https://muhrezaaditya182-design.github.io/KKO/" }
         ]
       },
@@ -293,8 +415,8 @@
   <main>
     <!-- ==================== 1. BERANDA (HERO + QUICK STATS + 3 LAYANAN INTI) ==================== -->
     <section id="beranda" class="hero-grid-pattern pt-28 pb-16 md:pt-36 md:pb-24 relative overflow-hidden">
-      <div class="absolute top-16 right-0 w-72 h-72 bg-indigoLight/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="absolute bottom-0 left-10 w-64 h-64 bg-amberCta/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="ambient-blob absolute top-16 right-0 w-72 h-72 bg-indigoLight/15 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="ambient-blob-delay absolute bottom-0 left-10 w-64 h-64 bg-amberCta/15 rounded-full blur-3xl pointer-events-none"></div>
 
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -302,11 +424,11 @@
           <div class="lg:col-span-6 text-left reveal visible">
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-xs sm:text-sm font-semibold text-indigoMain mb-6">
               <i data-lucide="sparkles" class="w-4 h-4 text-amberCta"></i>
-              <span>Solusi Website UMKM &amp; Bisnis Lokal</span>
+              <span>Solusi Website UMKM • Mulai Rp 550.000</span>
             </div>
 
             <h1 class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-[2.85rem] leading-[1.15] tracking-tight text-slateDark mb-5">
-              Website Katalog &amp; Order WA yang Rapi—Tanpa Potongan Komisi Aplikasi
+              Website Katalog &amp; <span class="animate-gradient-text text-transparent bg-clip-text bg-gradient-to-r from-indigoMain via-indigoLight to-amberHover">Order WA yang Rapi</span>—Tanpa Potongan Komisi Aplikasi
             </h1>
 
             <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-8 max-w-xl">
@@ -315,7 +437,7 @@
 
             <!-- 2 Tombol CTA -->
             <div class="flex flex-col sm:flex-row gap-3.5 mb-8">
-              <a href="#" data-wa-msg="Halo REZAWEB.ID, saya ingin konsultasi gratis untuk pembuatan website bisnis saya." class="js-wa-link inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-amberCta hover:bg-amberHover text-slateDark font-heading font-bold text-sm sm:text-base shadow-md hover:shadow-lg transition-all hover:-translate-y-0.5">
+              <a href="#" data-wa-msg="Halo REZAWEB.ID, saya ingin konsultasi gratis untuk pembuatan website bisnis saya." class="js-wa-link btn-shimmer inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-amberCta hover:bg-amberHover text-slateDark font-heading font-bold text-sm sm:text-base shadow-md hover:shadow-lg transition-all hover:-translate-y-0.5">
                 <i data-lucide="message-circle" class="w-5 h-5"></i>
                 Konsultasi Gratis via WA
               </a>
@@ -361,7 +483,7 @@
                     <p class="pl-3">kirim(<span class="text-emerald-400">'Ringkasan Menu'</span>);</p>
                     <p class="pl-3">alamat(<span class="text-emerald-400">'Patokan Rumah'</span>);</p>
                     <p class="pl-3">bayar(<span class="text-emerald-400">'QRIS Statis 0%'</span>);</p>
-                    <p>};</p>
+                    <p>};<span class="code-caret"></span></p>
                     <div class="mt-2.5 pt-2 border-t border-slate-700 flex items-center gap-1.5 text-[10px] text-emerald-400">
                       <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                       <span>Siap Deploy GitHub Pages</span>
@@ -408,9 +530,9 @@
         </div>
 
         <!-- Quick Stats Beranimasi -->
-        <div class="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4 reveal">
+        <div class="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4 reveal visible">
           <div class="bg-white/90 backdrop-blur rounded-2xl p-5 border border-slate-200/80 shadow-card">
-            <p class="font-heading font-extrabold text-2xl sm:text-3xl text-indigoMain"><span class="js-counter" data-target="3">0</span>–<span class="js-counter" data-target="14">0</span> Hari</p>
+            <p class="font-heading font-extrabold text-2xl sm:text-3xl text-indigoMain"><span class="js-counter" data-target="3">3</span>–<span class="js-counter" data-target="14">14</span> Hari</p>
             <p class="text-xs sm:text-sm text-slate-500 mt-1">Estimasi pengerjaan jelas</p>
           </div>
           <div class="bg-white/90 backdrop-blur rounded-2xl p-5 border border-slate-200/80 shadow-card">
@@ -418,17 +540,17 @@
             <p class="text-xs sm:text-sm text-slate-500 mt-1">Potongan komisi order WA</p>
           </div>
           <div class="bg-white/90 backdrop-blur rounded-2xl p-5 border border-slate-200/80 shadow-card">
-            <p class="font-heading font-extrabold text-2xl sm:text-3xl text-amberHover"><span class="js-counter" data-target="100">0</span>%</p>
+            <p class="font-heading font-extrabold text-2xl sm:text-3xl text-amberHover"><span class="js-counter" data-target="100">100</span>%</p>
             <p class="text-xs sm:text-sm text-slate-500 mt-1">Desain mobile-first 360px+</p>
           </div>
           <div class="bg-white/90 backdrop-blur rounded-2xl p-5 border border-slate-200/80 shadow-card">
-            <p class="font-heading font-extrabold text-2xl sm:text-3xl text-slateDark"><span class="js-counter" data-target="2">0</span>–<span class="js-counter" data-target="3">0</span>x</p>
+            <p class="font-heading font-extrabold text-2xl sm:text-3xl text-slateDark"><span class="js-counter" data-target="2">2</span>–<span class="js-counter" data-target="3">3</span>x</p>
             <p class="text-xs sm:text-sm text-slate-500 mt-1">Putaran revisi minor rapi</p>
           </div>
         </div>
 
         <!-- 3 Kartu Layanan Inti -->
-        <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6 reveal visible">
           <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all flex flex-col justify-between">
             <div>
               <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigoLight flex items-center justify-center mb-4">
@@ -866,13 +988,10 @@
 
     <!-- ==================== 4. PORTOFOLIO (SHOWCASE 3 KARTU MOCKUP BROWSER) ==================== -->
     <section id="portofolio" class="py-20 md:py-28 bg-gradient-to-br from-slateDark via-indigoDeep to-[#0B1120] text-white relative overflow-hidden border-y border-white/10">
-      <!-- Dekorasi Glow Blur Halus di Sudut -->
-      <div class="absolute -top-24 -left-24 w-96 h-96 bg-amberCta/15 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-emeraldAccent/15 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[36rem] h-[36rem] bg-indigoLight/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="ambient-blob absolute -top-24 -left-24 w-96 h-96 bg-amberCta/15 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="ambient-blob-delay absolute -bottom-24 -right-24 w-96 h-96 bg-emeraldAccent/15 rounded-full blur-3xl pointer-events-none"></div>
 
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <!-- Header Seksi Kontras Tinggi -->
         <div class="text-center max-w-2xl mx-auto mb-10 reveal">
           <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-amberCta/40 text-amber-300 text-xs font-bold uppercase tracking-wider shadow-lg backdrop-blur-md">
             <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
@@ -887,7 +1006,6 @@
           <div class="w-24 h-1.5 rounded-full bg-gradient-to-r from-amberCta via-emeraldAccent to-indigoLight mx-auto mt-5 shadow-md"></div>
         </div>
 
-        <!-- Filter Portofolio Bergaya Glass Pill -->
         <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-12 reveal" id="portfolio-filters">
           <button type="button" data-pfilter="all" class="pfilter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-amberCta text-slateDark shadow-lg shadow-amberCta/25 transition-all hover:scale-105">Semua</button>
           <button type="button" data-pfilter="umkm" class="pfilter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white/10 text-slate-200 border border-white/15 hover:bg-white/20 backdrop-blur-md transition-all">UMKM &amp; Statis</button>
@@ -895,11 +1013,9 @@
           <button type="button" data-pfilter="custom" class="pfilter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white/10 text-slate-200 border border-white/15 hover:bg-white/20 backdrop-blur-md transition-all">Custom Laravel</button>
         </div>
 
-        <!-- Grid 3 Kartu Mockup Browser Premium -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch" id="portfolio-grid">
-          <!-- Kartu 1: Shinka Salon & Kampoeng Kuliner -->
+          <!-- Kartu 1 -->
           <div data-pcat="umkm" class="portfolio-card reveal group bg-slate-900/75 backdrop-blur-xl rounded-3xl border border-white/15 ring-1 ring-white/5 shadow-2xl hover:border-amberCta/50 hover:shadow-glow hover:-translate-y-1.5 transition-all duration-300 overflow-hidden flex flex-col">
-            <!-- Mockup Browser macOS-style -->
             <div class="bg-slate-950/90 border-b border-white/10 p-4">
               <div class="flex items-center justify-between gap-2 mb-3">
                 <div class="flex items-center gap-1.5 shrink-0">
@@ -913,7 +1029,6 @@
                 </div>
                 <span class="px-2 py-0.5 rounded-full bg-amberCta/20 text-amber-300 text-[10px] font-bold border border-amberCta/30 shrink-0">Live Demo</span>
               </div>
-              <!-- Mini Preview UI -->
               <div class="rounded-2xl bg-gradient-to-br from-indigoMain via-indigoDeep to-slate-900 p-3.5 border border-white/10 relative overflow-hidden">
                 <div class="flex items-center justify-between mb-2.5">
                   <span class="px-2 py-0.5 rounded-md bg-white/15 text-amber-300 text-[9px] font-bold uppercase tracking-wider">2 Website • UMKM</span>
@@ -934,7 +1049,6 @@
               </div>
             </div>
 
-            <!-- Konten Kartu -->
             <div class="p-6 flex-1 flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between gap-2 mb-2">
@@ -943,27 +1057,19 @@
                 </div>
                 <h3 class="font-heading font-extrabold text-xl text-white mb-2">Showcase Website #1 &amp; #2</h3>
                 <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">2 contoh website statis cepat untuk katalog UMKM kuliner &amp; profil usaha lokal dengan alur order WhatsApp yang rapi.</p>
-
-                <!-- Strip Nilai Jual -->
                 <div class="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-[11px] font-semibold text-emerald-300 flex items-center gap-2 mb-4">
                   <i data-lucide="zap" class="w-3.5 h-3.5 shrink-0"></i>
                   <span>Mobile-First • Order WA • Hosting Gratis</span>
                 </div>
-
-                <!-- Tombol Web 1 & Web 2 -->
                 <div class="grid grid-cols-2 gap-2.5 mb-5">
                   <a id="p1-web1" href="https://muhrezaaditya182-design.github.io/shinka-salon/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-indigoLight/30 hover:bg-indigoLight text-white text-xs font-bold border border-indigoLight/50 transition-all">
-                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                    <span>Web 1 ↗</span>
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i><span>Web 1 ↗</span>
                   </a>
                   <a id="p1-web2" href="https://muhrezaaditya182-design.github.io/kampoeng-kuliner/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-indigoLight/30 hover:bg-indigoLight text-white text-xs font-bold border border-indigoLight/50 transition-all">
-                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                    <span>Web 2 ↗</span>
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i><span>Web 2 ↗</span>
                   </a>
                 </div>
               </div>
-
-              <!-- Footer Aksi Kartu -->
               <div class="flex gap-2.5 mt-auto pt-4 border-t border-white/10">
                 <button type="button" data-action="detail" data-card="card1" class="flex-1 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold border border-white/15 transition-colors">Detail</button>
                 <button type="button" data-action="use-ref" data-card="card1" class="flex-1 py-2.5 rounded-xl bg-amberCta hover:bg-amberHover text-slateDark text-xs font-extrabold shadow-md transition-colors">Pakai Referensi</button>
@@ -971,9 +1077,8 @@
             </div>
           </div>
 
-          <!-- Kartu 2: PT Samudra Biru & Klinik Kesehatan Online (KKO) -->
+          <!-- Kartu 2 -->
           <div data-pcat="b2b" class="portfolio-card reveal group bg-slate-900/75 backdrop-blur-xl rounded-3xl border border-white/15 ring-1 ring-white/5 shadow-2xl hover:border-emeraldAccent/50 hover:shadow-glow hover:-translate-y-1.5 transition-all duration-300 overflow-hidden flex flex-col">
-            <!-- Mockup Browser macOS-style -->
             <div class="bg-slate-950/90 border-b border-white/10 p-4">
               <div class="flex items-center justify-between gap-2 mb-3">
                 <div class="flex items-center gap-1.5 shrink-0">
@@ -987,7 +1092,6 @@
                 </div>
                 <span class="px-2 py-0.5 rounded-full bg-emeraldAccent/20 text-emerald-300 text-[10px] font-bold border border-emeraldAccent/30 shrink-0">Live Demo</span>
               </div>
-              <!-- Mini Preview UI -->
               <div class="rounded-2xl bg-gradient-to-br from-emerald-900 via-teal-900 to-slate-900 p-3.5 border border-white/10 relative overflow-hidden">
                 <div class="flex items-center justify-between mb-2.5">
                   <span class="px-2 py-0.5 rounded-md bg-white/15 text-emerald-300 text-[9px] font-bold uppercase tracking-wider">2 Website • B2B</span>
@@ -1008,7 +1112,6 @@
               </div>
             </div>
 
-            <!-- Konten Kartu -->
             <div class="p-6 flex-1 flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between gap-2 mb-2">
@@ -1017,27 +1120,19 @@
                 </div>
                 <h3 class="font-heading font-extrabold text-xl text-white mb-2">Showcase Website #3 &amp; #4</h3>
                 <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">2 contoh website profil B2B &amp; layanan dengan navigasi rapi, penawaran tegas, dan siap disambungkan domain kustom.</p>
-
-                <!-- Strip Nilai Jual -->
                 <div class="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-[11px] font-semibold text-teal-300 flex items-center gap-2 mb-4">
                   <i data-lucide="building-2" class="w-3.5 h-3.5 shrink-0"></i>
                   <span>Multi-Halaman • B2B • SEO Dasar</span>
                 </div>
-
-                <!-- Tombol Web 1 & Web 2 -->
                 <div class="grid grid-cols-2 gap-2.5 mb-5">
-                  <a id="p2-web3" href="https://muhrezaaditya182-design.github.io/PT-samudra-biru" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-emeraldAccent/25 hover:bg-emeraldAccent hover:text-slateDark text-emerald-200 text-xs font-bold border border-emeraldAccent/40 transition-all">
-                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                    <span>Web 1 ↗</span>
+                  <a id="p2-web3" href="https://muhrezaaditya182-design.github.io/PT-samudra-biru/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-emeraldAccent/25 hover:bg-emeraldAccent hover:text-slateDark text-emerald-200 text-xs font-bold border border-emeraldAccent/40 transition-all">
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i><span>Web 1 ↗</span>
                   </a>
                   <a id="p2-web4" href="https://muhrezaaditya182-design.github.io/KKO/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-emeraldAccent/25 hover:bg-emeraldAccent hover:text-slateDark text-emerald-200 text-xs font-bold border border-emeraldAccent/40 transition-all">
-                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                    <span>Web 2 ↗</span>
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i><span>Web 2 ↗</span>
                   </a>
                 </div>
               </div>
-
-              <!-- Footer Aksi Kartu -->
               <div class="flex gap-2.5 mt-auto pt-4 border-t border-white/10">
                 <button type="button" data-action="detail" data-card="card2" class="flex-1 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold border border-white/15 transition-colors">Detail</button>
                 <button type="button" data-action="use-ref" data-card="card2" class="flex-1 py-2.5 rounded-xl bg-amberCta hover:bg-amberHover text-slateDark text-xs font-extrabold shadow-md transition-colors">Pakai Referensi</button>
@@ -1045,9 +1140,8 @@
             </div>
           </div>
 
-          <!-- Kartu 3: Video Projek Laravel (NusaHR - 2 Video) -->
+          <!-- Kartu 3 -->
           <div data-pcat="custom" class="portfolio-card reveal group bg-slate-900/75 backdrop-blur-xl rounded-3xl border border-white/15 ring-1 ring-white/5 shadow-2xl hover:border-purple-400/60 hover:shadow-glow hover:-translate-y-1.5 transition-all duration-300 overflow-hidden flex flex-col">
-            <!-- Mockup Browser macOS-style + Thumbnail Video -->
             <div class="bg-slate-950/90 border-b border-white/10 p-4">
               <div class="flex items-center justify-between gap-2 mb-3">
                 <div class="flex items-center gap-1.5 shrink-0">
@@ -1061,9 +1155,7 @@
                 </div>
                 <span class="px-2 py-0.5 rounded-full bg-purple-500/25 text-purple-200 text-[10px] font-bold border border-purple-400/40 shrink-0">2 Video Demo</span>
               </div>
-              <!-- Thumbnail Video Gelap dengan Tombol Play Besar Pulse -->
               <button type="button" data-action="play-video" data-video-idx="0" aria-label="Putar Video Demo NusaHR" class="w-full rounded-2xl bg-gradient-to-br from-purple-950 via-indigo-950 to-slate-950 p-4 border border-purple-400/25 relative overflow-hidden flex flex-col items-center justify-center min-h-[104px] group/vid hover:border-amberCta/60 transition-all">
-                <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(245,158,11,0.18),transparent_65%)] pointer-events-none"></div>
                 <span class="relative z-10 w-12 h-12 rounded-full bg-amberCta text-slateDark flex items-center justify-center shadow-xl shadow-amberCta/30 group-hover/vid:scale-110 transition-transform animate-pulse">
                   <i data-lucide="play" class="w-5 h-5 fill-current ml-0.5"></i>
                 </span>
@@ -1071,7 +1163,6 @@
               </button>
             </div>
 
-            <!-- Konten Kartu -->
             <div class="p-6 flex-1 flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between gap-2 mb-2">
@@ -1080,27 +1171,19 @@
                 </div>
                 <h3 class="font-heading font-extrabold text-xl text-white mb-2">Video Projek Laravel</h3>
                 <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">Demo sistem dinamis NusaHR (Laravel + MySQL) dengan dashboard admin, login user, dan manajemen data SDM terstruktur.</p>
-
-                <!-- Strip Nilai Jual -->
                 <div class="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-[11px] font-semibold text-purple-300 flex items-center gap-2 mb-4">
                   <i data-lucide="database" class="w-3.5 h-3.5 shrink-0"></i>
                   <span>Laravel + MySQL • CRUD • Dashboard</span>
                 </div>
-
-                <!-- Tombol Video 1 & Video 2 -->
                 <div class="grid grid-cols-2 gap-2.5 mb-5">
                   <button type="button" data-action="play-video" data-video-idx="0" class="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-purple-500/25 hover:bg-purple-500 text-white text-xs font-bold border border-purple-400/40 transition-all">
-                    <i data-lucide="play-circle" class="w-3.5 h-3.5"></i>
-                    <span>Video 1</span>
+                    <i data-lucide="play-circle" class="w-3.5 h-3.5"></i><span>Video 1</span>
                   </button>
                   <button type="button" data-action="play-video" data-video-idx="1" class="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-purple-500/25 hover:bg-purple-500 text-white text-xs font-bold border border-purple-400/40 transition-all">
-                    <i data-lucide="play-circle" class="w-3.5 h-3.5"></i>
-                    <span>Video 2</span>
+                    <i data-lucide="play-circle" class="w-3.5 h-3.5"></i><span>Video 2</span>
                   </button>
                 </div>
               </div>
-
-              <!-- Footer Aksi Kartu -->
               <div class="flex gap-2.5 mt-auto pt-4 border-t border-white/10">
                 <button type="button" data-action="detail" data-card="card3" class="flex-1 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold border border-white/15 transition-colors">Detail</button>
                 <button type="button" data-action="use-ref" data-card="card3" class="flex-1 py-2.5 rounded-xl bg-amberCta hover:bg-amberHover text-slateDark text-xs font-extrabold shadow-md transition-colors">Pakai Referensi</button>
@@ -1135,11 +1218,11 @@
           <div data-category="umkm" class="pricing-card h-full flex flex-col justify-between bg-white rounded-2xl p-6 border border-slate-200/90 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all">
             <div>
               <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="inline-block px-2.5 py-1 rounded-full bg-amber-100 text-amberHover text-[11px] font-bold">Promo Batch Awal</span>
+                <span class="inline-block px-2.5 py-1 rounded-full bg-amber-100 text-amberHover text-[11px] font-bold">Starter</span>
                 <span class="text-[11px] font-semibold text-emeraldAccent">2–3 hari</span>
               </div>
               <h3 class="font-heading font-bold text-xl text-slateDark">Website Pribadi / Portofolio</h3>
-              <p class="font-heading font-extrabold text-2xl sm:text-3xl text-slateDark tabular-nums mt-2 mb-1">Rp 400.000</p>
+              <p class="font-heading font-extrabold text-2xl sm:text-3xl text-slateDark tabular-nums mt-2 mb-1">Rp 550.000</p>
               <p class="text-xs text-slate-500 mb-1">Jasa pembuatan (sekali bayar)</p>
               <p class="text-[11px] font-medium text-indigoMain bg-indigo-50/80 border border-indigo-100 rounded-lg px-2.5 py-1.5 mb-5">Opsi domain tahunan: Subdomain gratis Rp 0 • <span class="font-bold">.my.id</span> ± Rp 35rb/thn • <span class="font-bold">.com</span> ± Rp 180rb/thn</p>
               <div class="space-y-3 pt-4 border-t border-slate-100 text-xs sm:text-sm text-slate-600 mb-6">
@@ -1149,18 +1232,18 @@
                 <p><strong class="text-slateDark">Pembayaran:</strong> DP 50% di awal, pelunasan 50% saat serah terima.</p>
               </div>
             </div>
-            <a href="#" data-wa-msg="Halo REZAWEB.ID, saya tertarik paket Website Pribadi / Portofolio (Promo Batch Awal Rp 400.000)." class="js-wa-link mt-auto w-full py-3 rounded-xl bg-amberCta hover:bg-amberHover text-slateDark font-heading font-bold text-sm text-center shadow-sm transition-colors">Pesan Paket Ini</a>
+            <a href="#" data-wa-msg="Halo REZAWEB.ID, saya tertarik paket Website Pribadi / Portofolio (Rp 550.000)." class="js-wa-link mt-auto w-full py-3 rounded-xl bg-amberCta hover:bg-amberHover text-slateDark font-heading font-bold text-sm text-center shadow-sm transition-colors">Pesan Paket Ini</a>
           </div>
 
           <!-- Paket 2: Landing Page -->
           <div data-category="umkm" class="pricing-card h-full flex flex-col justify-between bg-white rounded-2xl p-6 border border-slate-200/90 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all">
             <div>
               <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="inline-block px-2.5 py-1 rounded-full bg-amber-100 text-amberHover text-[11px] font-bold">Promo Batch Awal</span>
+                <span class="inline-block px-2.5 py-1 rounded-full bg-amber-100 text-amberHover text-[11px] font-bold">Starter</span>
                 <span class="text-[11px] font-semibold text-emeraldAccent">3–4 hari</span>
               </div>
               <h3 class="font-heading font-bold text-xl text-slateDark">Landing Page / Sales Page</h3>
-              <p class="font-heading font-extrabold text-2xl sm:text-3xl text-slateDark tabular-nums mt-2 mb-1">Rp 600.000</p>
+              <p class="font-heading font-extrabold text-2xl sm:text-3xl text-slateDark tabular-nums mt-2 mb-1">Rp 650.000</p>
               <p class="text-xs text-slate-500 mb-1">Jasa pembuatan (sekali bayar)</p>
               <p class="text-[11px] font-medium text-indigoMain bg-indigo-50/80 border border-indigo-100 rounded-lg px-2.5 py-1.5 mb-5">Opsi domain tahunan: Subdomain gratis Rp 0 • <span class="font-bold">.my.id</span> ± Rp 35rb/thn • <span class="font-bold">.com</span> ± Rp 180rb/thn</p>
               <div class="space-y-3 pt-4 border-t border-slate-100 text-xs sm:text-sm text-slate-600 mb-6">
@@ -1170,7 +1253,7 @@
                 <p><strong class="text-slateDark">Pembayaran:</strong> DP 50% di awal, pelunasan 50% saat selesai.</p>
               </div>
             </div>
-            <a href="#" data-wa-msg="Halo REZAWEB.ID, saya tertarik paket Landing Page / Sales Page (Promo Batch Awal Rp 600.000)." class="js-wa-link mt-auto w-full py-3 rounded-xl bg-amberCta hover:bg-amberHover text-slateDark font-heading font-bold text-sm text-center shadow-sm transition-colors">Pesan Paket Ini</a>
+            <a href="#" data-wa-msg="Halo REZAWEB.ID, saya tertarik paket Landing Page / Sales Page (Rp 650.000)." class="js-wa-link mt-auto w-full py-3 rounded-xl bg-amberCta hover:bg-amberHover text-slateDark font-heading font-bold text-sm text-center shadow-sm transition-colors">Pesan Paket Ini</a>
           </div>
 
           <!-- Paket 3: UMKM Best Seller -->
@@ -1178,7 +1261,7 @@
             <span class="absolute -top-3 right-5 px-3.5 py-1 rounded-full bg-amberCta text-slateDark text-[11px] font-extrabold shadow-md uppercase tracking-wide">Best Seller</span>
             <div>
               <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="inline-block px-2.5 py-1 rounded-full bg-white/15 text-amber-300 text-[11px] font-bold">Promo Batch Awal</span>
+                <span class="inline-block px-2.5 py-1 rounded-full bg-white/15 text-amber-300 text-[11px] font-bold">Favorit UMKM</span>
                 <span class="text-[11px] font-semibold text-amber-300">4–6 hari</span>
               </div>
               <h3 class="font-heading font-bold text-xl text-white">Website Bisnis UMKM</h3>
@@ -1192,7 +1275,7 @@
                 <p><strong class="text-white">Pembayaran:</strong> DP 50% di awal, pelunasan 50% sebelum online.</p>
               </div>
             </div>
-            <a href="#" data-wa-msg="Halo REZAWEB.ID, saya tertarik paket Best Seller Website Bisnis UMKM (Promo Batch Awal Rp 750.000 + Gratis Domain .my.id Tahun ke-1)." class="js-wa-link mt-auto w-full py-3 rounded-xl bg-amberCta hover:bg-amberHover text-slateDark font-heading font-bold text-sm text-center shadow-md transition-colors">Pesan Paket Best Seller</a>
+            <a href="#" data-wa-msg="Halo REZAWEB.ID, saya tertarik paket Best Seller Website Bisnis UMKM (Rp 750.000 + Gratis Domain .my.id Tahun ke-1)." class="js-wa-link btn-shimmer mt-auto w-full py-3 rounded-xl bg-amberCta hover:bg-amberHover text-slateDark font-heading font-bold text-sm text-center shadow-md transition-colors">Pesan Paket Best Seller</a>
           </div>
 
           <!-- Paket 4: Company Profile -->
@@ -1392,13 +1475,13 @@
         </div>
 
         <div class="relative mb-16">
-          <div class="hidden lg:block absolute top-11 left-12 right-12 h-0.5 bg-gradient-to-r from-indigoMain via-amberCta to-emeraldAccent opacity-25 pointer-events-none"></div>
+          <div class="timeline-connector hidden lg:block absolute top-11 left-12 right-12 h-1 rounded-full opacity-70 pointer-events-none"></div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10 items-stretch">
-            <div class="reveal h-full flex flex-col justify-between bg-white rounded-2xl p-6 border border-slate-200 border-t-4 border-t-indigoMain shadow-card hover:shadow-soft hover:-translate-y-1 transition-all">
+            <div class="step-card reveal h-full flex flex-col justify-between bg-white rounded-2xl p-6 border border-slate-200 border-t-4 border-t-indigoMain shadow-card">
               <div>
                 <div class="flex items-center justify-between mb-4">
-                  <div class="w-11 h-11 rounded-xl bg-indigoMain text-white font-heading font-extrabold flex items-center justify-center shadow-sm">
+                  <div class="step-icon w-11 h-11 rounded-xl bg-indigoMain text-white font-heading font-extrabold flex items-center justify-center shadow-sm">
                     <i data-lucide="message-square-text" class="w-5 h-5"></i>
                   </div>
                   <span class="text-[11px] font-bold uppercase tracking-wider text-indigoMain bg-indigo-50 px-2.5 py-1 rounded-full">Tahap 01</span>
@@ -1409,24 +1492,24 @@
               <p class="text-xs text-slate-500 pt-3 border-t border-slate-100 mt-auto"><strong class="text-slateDark">Output:</strong> Scope &amp; jadwal disepakati</p>
             </div>
 
-            <div class="reveal h-full flex flex-col justify-between bg-white rounded-2xl p-6 border border-slate-200 border-t-4 border-t-amberCta shadow-card hover:shadow-soft hover:-translate-y-1 transition-all">
+            <div class="step-card reveal h-full flex flex-col justify-between bg-white rounded-2xl p-6 border border-slate-200 border-t-4 border-t-amberCta shadow-card">
               <div>
                 <div class="flex items-center justify-between mb-4">
-                  <div class="w-11 h-11 rounded-xl bg-amberCta text-slateDark font-heading font-extrabold flex items-center justify-center shadow-sm">
+                  <div class="step-icon w-11 h-11 rounded-xl bg-amberCta text-slateDark font-heading font-extrabold flex items-center justify-center shadow-sm">
                     <i data-lucide="code-2" class="w-5 h-5"></i>
                   </div>
                   <span class="text-[11px] font-bold uppercase tracking-wider text-amberHover bg-amber-50 px-2.5 py-1 rounded-full">Tahap 02</span>
                 </div>
-                <h3 class="font-heading font-bold text-base sm:text-lg text-slateDark mb-2">Desain &amp; Development</h3>
+                <h3 class="font-heading font-bold text-base sm:text-lg text-slateDark mb-2">DP 50% &amp; Desain</h3>
                 <p class="text-sm text-slate-600 leading-relaxed mb-4">Penyusunan layout mobile-first, integrasi katalog/WA, dan struktur SEO dasar yang rapi.</p>
               </div>
               <p class="text-xs text-slate-500 pt-3 border-t border-slate-100 mt-auto"><strong class="text-slateDark">Output:</strong> Link preview progres</p>
             </div>
 
-            <div class="reveal h-full flex flex-col justify-between bg-white rounded-2xl p-6 border border-slate-200 border-t-4 border-t-emeraldAccent shadow-card hover:shadow-soft hover:-translate-y-1 transition-all">
+            <div class="step-card reveal h-full flex flex-col justify-between bg-white rounded-2xl p-6 border border-slate-200 border-t-4 border-t-emeraldAccent shadow-card">
               <div>
                 <div class="flex items-center justify-between mb-4">
-                  <div class="w-11 h-11 rounded-xl bg-emeraldAccent text-white font-heading font-extrabold flex items-center justify-center shadow-sm">
+                  <div class="step-icon w-11 h-11 rounded-xl bg-emeraldAccent text-white font-heading font-extrabold flex items-center justify-center shadow-sm">
                     <i data-lucide="sliders-horizontal" class="w-5 h-5"></i>
                   </div>
                   <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">Tahap 03</span>
@@ -1437,15 +1520,15 @@
               <p class="text-xs text-slate-500 pt-3 border-t border-slate-100 mt-auto"><strong class="text-slateDark">Output:</strong> Finalisasi siap online</p>
             </div>
 
-            <div class="reveal h-full flex flex-col justify-between bg-white rounded-2xl p-6 border border-slate-200 border-t-4 border-t-slateDark shadow-card hover:shadow-soft hover:-translate-y-1 transition-all">
+            <div class="step-card reveal h-full flex flex-col justify-between bg-white rounded-2xl p-6 border border-slate-200 border-t-4 border-t-slateDark shadow-card">
               <div>
                 <div class="flex items-center justify-between mb-4">
-                  <div class="w-11 h-11 rounded-xl bg-slateDark text-white font-heading font-extrabold flex items-center justify-center shadow-sm">
+                  <div class="step-icon w-11 h-11 rounded-xl bg-slateDark text-white font-heading font-extrabold flex items-center justify-center shadow-sm">
                     <i data-lucide="rocket" class="w-5 h-5"></i>
                   </div>
                   <span class="text-[11px] font-bold uppercase tracking-wider text-slate-700 bg-slate-100 px-2.5 py-1 rounded-full">Tahap 04</span>
                 </div>
-                <h3 class="font-heading font-bold text-base sm:text-lg text-slateDark mb-2">Serah Terima &amp; Live</h3>
+                <h3 class="font-heading font-bold text-base sm:text-lg text-slateDark mb-2">Pelunasan &amp; Live</h3>
                 <p class="text-sm text-slate-600 leading-relaxed mb-4">Website resmi online, pelunasan, dan serah terima akses beserta panduan singkat pemakaian.</p>
               </div>
               <p class="text-xs text-slate-500 pt-3 border-t border-slate-100 mt-auto"><strong class="text-slateDark">Output:</strong> Website live &amp; akses penuh</p>
@@ -1454,7 +1537,7 @@
         </div>
 
         <!-- Accordion FAQ -->
-        <div class="max-w-3xl mx-auto reveal">
+        <div class="max-w-3xl mx-auto mb-16 reveal">
           <div class="text-center mb-6">
             <h3 class="font-heading font-bold text-lg sm:text-xl text-slateDark">Pertanyaan yang Sering Ditanyakan</h3>
           </div>
@@ -1496,8 +1579,46 @@
                 <span class="flex items-center gap-3"><span class="text-xs font-extrabold text-indigoLight bg-indigo-50 px-2 py-0.5 rounded-md">05</span><span>Berapa lama proses pengerjaan hingga website online?</span></span>
                 <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-slate-500 shrink-0 transition-transform duration-300"></i>
               </button>
-              <div class="faq-content"><div class="px-5 pb-4 pl-14 text-sm text-slate-600 leading-relaxed">Rata-rata 3–5 hari kerja untuk Landing Page/Portofolio, 5–7 hari kerja untuk Katalog UMKM, 7–10 hari untuk Company Profile, dan 14–21+ hari untuk sistem custom berbasis database.</div></div>
+              <div class="faq-content"><div class="px-5 pb-4 pl-14 text-sm text-slate-600 leading-relaxed">Rata-rata 2–4 hari kerja untuk Landing Page/Portofolio, 4–6 hari kerja untuk Katalog UMKM, 7–10 hari untuk Company Profile, dan 14–21+ hari untuk sistem custom berbasis database.</div></div>
             </div>
+          </div>
+        </div>
+
+        <!-- Closing Checklist, Post-Launch SOP & SLA Makassar -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 border-t-4 border-t-emeraldAccent shadow-card">
+            <h4 class="font-heading font-bold text-base text-slateDark mb-3 flex items-center gap-2">
+              <i data-lucide="check-square" class="w-5 h-5 text-emeraldAccent"></i>
+              <span>Closing Checklist</span>
+            </h4>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-600">
+              <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emeraldAccent shrink-0"></i><span>Uji responsif layar 360px – desktop</span></li>
+              <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emeraldAccent shrink-0"></i><span>Tes alur tombol &amp; order WhatsApp</span></li>
+              <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emeraldAccent shrink-0"></i><span>Cek struktur SEO dasar &amp; meta OG</span></li>
+              <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emeraldAccent shrink-0"></i><span>Serah terima akses repository GitHub</span></li>
+            </ul>
+          </div>
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 border-t-4 border-t-indigoLight shadow-card">
+            <h4 class="font-heading font-bold text-base text-slateDark mb-3 flex items-center gap-2">
+              <i data-lucide="file-text" class="w-5 h-5 text-indigoLight"></i>
+              <span>Post-Launch SOP</span>
+            </h4>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-600">
+              <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-indigoLight shrink-0"></i><span>Panduan singkat cara edit teks &amp; menu</span></li>
+              <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-indigoLight shrink-0"></i><span>Garansi perbaikan bug awal &amp; revisi minor</span></li>
+              <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-indigoLight shrink-0"></i><span>Opsi maintenance &amp; update promo berkala</span></li>
+            </ul>
+          </div>
+          <div class="bg-slateDark rounded-2xl p-6 text-white shadow-glow flex flex-col justify-between">
+            <div>
+              <h4 class="font-heading font-bold text-base text-amber-300 mb-2 flex items-center gap-2">
+                <i data-lucide="clock" class="w-5 h-5"></i>
+                <span>SLA Respon Makassar</span>
+              </h4>
+              <p class="text-sm font-bold text-white mb-1">Senin – Sabtu, 09.00 – 21.00 WITA</p>
+              <p class="text-xs text-slate-300 leading-relaxed mb-4">Respon cepat di jam kerja untuk konsultasi brief, update progres pengerjaan, maupun bantuan teknis pasca-launch.</p>
+            </div>
+            <a href="#" data-wa-msg="Halo REZAWEB.ID, saya ingin chat admin untuk konsultasi website." class="js-wa-link w-full py-2.5 rounded-xl bg-amberCta hover:bg-amberHover text-slateDark text-xs font-extrabold text-center transition-colors">Chat Admin Sekarang</a>
           </div>
         </div>
       </div>
@@ -1600,6 +1721,7 @@
               <label for="brief-ref" class="block text-xs font-bold text-slate-700 mb-1.5">Referensi Portofolio / Catatan Singkat</label>
               <input id="brief-ref" type="text" placeholder="Contoh: Mirip Showcase #1 atau punya usaha kuliner..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slateDark focus:outline-none focus:ring-2 focus:ring-indigoLight" />
             </div>
+            <p class="text-[11px] text-slate-400 mt-3">*Data brief hanya digunakan di perangkat Anda untuk menyusun pesan WhatsApp dan tidak disimpan di server.</p>
           </div>
 
           <div class="lg:col-span-5 space-y-5 lg:sticky lg:top-24">
@@ -1626,7 +1748,7 @@
                 </p>
 
                 <div class="mt-5 flex flex-col gap-2.5">
-                  <button id="btn-send-brief" type="button" class="w-full py-3 rounded-xl bg-amberCta hover:bg-amberHover text-slateDark font-heading font-bold text-sm flex items-center justify-center gap-2 shadow-md transition-all hover:-translate-y-0.5">
+                  <button id="btn-send-brief" type="button" class="btn-shimmer w-full py-3 rounded-xl bg-amberCta hover:bg-amberHover text-slateDark font-heading font-bold text-sm flex items-center justify-center gap-2 shadow-md transition-all hover:-translate-y-0.5">
                     <i data-lucide="message-circle" class="w-4 h-4"></i>
                     <span>Kirim Brief ke WhatsApp</span>
                   </button>
@@ -1804,11 +1926,35 @@
       if (p2Web3) p2Web3.href = PORTFOLIO_DATA.card2.links[0].url;
       if (p2Web4) p2Web4.href = PORTFOLIO_DATA.card2.links[1].url;
 
-      // 2. Navbar scroll glass effect
+      // 2. Navbar scroll glass effect, Scroll Progress Bar & Active Nav Link
       const navbar = document.getElementById('navbar');
-      window.addEventListener('scroll', () => {
-        navbar.classList.toggle('navbar-scrolled', window.scrollY > 24);
-      }, { passive: true });
+      const scrollProgress = document.getElementById('scroll-progress');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const sections = document.querySelectorAll('section[id]');
+
+      const handleScrollUI = () => {
+        const scrollY = window.scrollY;
+        if (navbar) navbar.classList.toggle('navbar-scrolled', scrollY > 24);
+
+        if (scrollProgress) {
+          const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+          const pct = docHeight > 0 ? Math.min(100, (scrollY / docHeight) * 100) : 0;
+          scrollProgress.style.width = `${pct}%`;
+        }
+
+        let currentId = '';
+        sections.forEach(sec => {
+          const top = sec.offsetTop - 120;
+          if (scrollY >= top) currentId = sec.getAttribute('id');
+        });
+        navLinks.forEach(link => {
+          const isMatch = currentId && link.getAttribute('href') === `#${currentId}`;
+          link.classList.toggle('active', Boolean(isMatch));
+        });
+      };
+
+      window.addEventListener('scroll', handleScrollUI, { passive: true });
+      handleScrollUI();
 
       // 3. Hamburger Menu Mobile
       const menuToggle = document.getElementById('menu-toggle');
@@ -1817,19 +1963,21 @@
       const iconClose = document.getElementById('icon-close');
 
       const closeMobileMenu = () => {
+        if (!mobileMenu) return;
         mobileMenu.classList.add('hidden');
-        iconOpen.classList.remove('hidden');
-        iconClose.classList.add('hidden');
-        menuToggle.setAttribute('aria-expanded', 'false');
+        if (iconOpen) iconOpen.classList.remove('hidden');
+        if (iconClose) iconClose.classList.add('hidden');
+        if (menuToggle) menuToggle.setAttribute('aria-expanded', 'false');
       };
 
-      menuToggle.addEventListener('click', () => {
-        const isHidden = mobileMenu.classList.toggle('hidden');
-        iconOpen.classList.toggle('hidden', !isHidden);
-        iconClose.classList.toggle('hidden', isHidden);
-        menuToggle.setAttribute('aria-expanded', String(!isHidden));
-      });
-
+      if (menuToggle && mobileMenu) {
+        menuToggle.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.toggle('hidden');
+          if (iconOpen) iconOpen.classList.toggle('hidden', !isHidden);
+          if (iconClose) iconClose.classList.toggle('hidden', isHidden);
+          menuToggle.setAttribute('aria-expanded', String(!isHidden));
+        });
+      }
       document.querySelectorAll('.mobile-link').forEach(link => link.addEventListener('click', closeMobileMenu));
 
       // 4. Toggle Layanan (Kartu vs Perbandingan Singkat)
@@ -1853,28 +2001,31 @@
       }
 
       // 5. Filter Pricelist
+      const pricingFilters = document.getElementById('pricing-filters');
       const pricingGrid = document.getElementById('pricing-grid');
-      document.getElementById('pricing-filters').addEventListener('click', e => {
-        const btn = e.target.closest('.filter-btn');
-        if (!btn) return;
-        const filter = btn.getAttribute('data-filter');
-        document.querySelectorAll('.filter-btn').forEach(b => {
-          b.classList.remove('bg-slateDark', 'text-white', 'shadow-sm');
-          b.classList.add('bg-white', 'border', 'border-slate-200', 'text-slate-600');
-        });
-        btn.classList.add('bg-slateDark', 'text-white', 'shadow-sm');
-        btn.classList.remove('bg-white', 'border', 'border-slate-200', 'text-slate-600');
+      if (pricingFilters && pricingGrid) {
+        pricingFilters.addEventListener('click', e => {
+          const btn = e.target.closest('.filter-btn');
+          if (!btn) return;
+          const filter = btn.getAttribute('data-filter');
+          document.querySelectorAll('.filter-btn').forEach(b => {
+            b.classList.remove('bg-slateDark', 'text-white', 'shadow-sm');
+            b.classList.add('bg-white', 'border', 'border-slate-200', 'text-slate-600');
+          });
+          btn.classList.add('bg-slateDark', 'text-white', 'shadow-sm');
+          btn.classList.remove('bg-white', 'border', 'border-slate-200', 'text-slate-600');
 
-        pricingGrid.querySelectorAll('.pricing-card').forEach(card => {
-          const show = filter === 'all' || card.getAttribute('data-category') === filter;
-          card.classList.toggle('hidden', !show);
-          if (show) {
-            card.classList.remove('filter-animate');
-            void card.offsetWidth;
-            card.classList.add('filter-animate');
-          }
+          pricingGrid.querySelectorAll('.pricing-card').forEach(card => {
+            const show = filter === 'all' || card.getAttribute('data-category') === filter;
+            card.classList.toggle('hidden', !show);
+            if (show) {
+              card.classList.remove('filter-animate');
+              void card.offsetWidth;
+              card.classList.add('filter-animate');
+            }
+          });
         });
-      });
+      }
 
       // 6. Filter Portofolio
       const portfolioGrid = document.getElementById('portfolio-grid');
@@ -1903,25 +2054,29 @@
         });
       }
 
-      // 7. Modal Portofolio, Video (2 Video MP4) & Use Reference
+      // 7. Modal Portofolio & Video Fallback
       const portfolioModal = document.getElementById('portfolio-modal');
       const videoModal = document.getElementById('video-modal');
       const videoContainer = document.getElementById('video-container');
 
       const closePortfolioModal = () => {
-        portfolioModal.classList.add('hidden');
-        portfolioModal.classList.remove('flex');
+        if (portfolioModal) {
+          portfolioModal.classList.add('hidden');
+          portfolioModal.classList.remove('flex');
+        }
       };
 
       const closeVideoModal = () => {
-        videoModal.classList.add('hidden');
-        videoModal.classList.remove('flex');
-        videoContainer.innerHTML = '';
+        if (videoModal) {
+          videoModal.classList.add('hidden');
+          videoModal.classList.remove('flex');
+        }
+        if (videoContainer) videoContainer.innerHTML = '';
       };
 
       const openPortfolioDetail = (cardKey) => {
         const item = PORTFOLIO_DATA[cardKey];
-        if (!item) return;
+        if (!item || !portfolioModal) return;
         document.getElementById('modal-title').textContent = item.title;
         const badge = document.getElementById('modal-badge');
         badge.textContent = item.badge;
@@ -1945,7 +2100,6 @@
             <button type="button" data-action="play-video" data-video-idx="1" class="flex-1 min-w-[140px] py-2 px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigoMain text-xs font-bold text-center border border-indigo-200 transition-colors">▶ Video 2 (Demo Singkat)</button>
           `;
         }
-
         const msg = `Halo ${BRAND_CONFIG.brandName}, saya tertarik konsep portofolio "${item.title}".`;
         document.getElementById('modal-wa-btn').href = `https://wa.me/${BRAND_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
         portfolioModal.classList.remove('hidden');
@@ -1953,34 +2107,34 @@
       };
 
       const openVideoModal = (activeIndex = 0) => {
+        if (!videoModal || !videoContainer) return;
         const data = PORTFOLIO_DATA.card3;
-        const list = data.videos || [{ label: "Video Demo", url: data.videoUrl }];
+        const list = data.videos;
         const current = list[activeIndex] || list[0];
-
         document.getElementById('video-modal-title').textContent = data.title;
+        const tabsHtml = `<div class="flex flex-wrap gap-2 p-2.5 bg-slate-900 border-b border-slate-700/80">
+          ${list.map((v, idx) => `<button type="button" data-video-idx="${idx}" class="px-3.5 py-1.5 rounded-lg text-xs font-bold ${idx === activeIndex ? 'bg-amberCta text-slateDark' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">${v.label}</button>`).join('')}
+        </div>`;
 
-        const tabsHtml = list.length > 1
-          ? `<div class="flex flex-wrap gap-2 p-2.5 bg-slate-900 border-b border-slate-700/80">
-              ${list.map((v, idx) => `
-                <button type="button" data-video-idx="${idx}"
-                  class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors ${
-                    idx === activeIndex
-                      ? 'bg-amberCta text-slateDark'
-                      : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-                  }">
-                  ${v.label}
-                </button>
-              `).join('')}
-            </div>`
-          : '';
-
-        videoContainer.className = "w-full bg-black flex flex-col";
-        videoContainer.innerHTML = `
-          ${tabsHtml}
+        videoContainer.innerHTML = `${tabsHtml}
           <div class="aspect-video w-full bg-black flex items-center justify-center relative">
             <video src="${current.url}" controls autoplay class="w-full h-full object-contain"></video>
-          </div>
-        `;
+            <div id="video-fallback" class="hidden absolute inset-0 bg-slateDark/95 flex-col items-center justify-center text-center p-6">
+              <p class="text-white font-bold text-sm mb-2">File video demo belum tersedia di folder preview ini.</p>
+              <p class="text-slate-400 text-xs mb-4">Minta link demo langsung via WhatsApp admin kami.</p>
+              <a href="https://wa.me/${BRAND_CONFIG.whatsappNumber}?text=${encodeURIComponent('Halo REZAWEB.ID, boleh minta video demo projek Laravel NusaHR?')}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-amberCta text-slateDark font-bold text-xs">Minta Video via WA</a>
+            </div>
+          </div>`;
+
+        const vid = videoContainer.querySelector('video');
+        const fallback = document.getElementById('video-fallback');
+        if (vid && fallback) {
+          vid.addEventListener('error', () => {
+            vid.classList.add('hidden');
+            fallback.classList.remove('hidden');
+            fallback.classList.add('flex');
+          });
+        }
 
         videoContainer.querySelectorAll('[data-video-idx]').forEach(btn => {
           btn.addEventListener('click', () => openVideoModal(parseInt(btn.getAttribute('data-video-idx'), 10)));
@@ -2005,11 +2159,14 @@
           if (action === 'close-video') closeVideoModal();
           if (action === 'use-ref') {
             const item = PORTFOLIO_DATA[cardKey];
-            if (item) {
-              document.getElementById('calc-type').value = item.refType;
-              document.getElementById('brief-ref').value = `Mirip ${item.title}`;
-              updateEstimator();
-              document.getElementById('kontak-brief').scrollIntoView({ behavior: 'smooth' });
+            const calcType = document.getElementById('calc-type');
+            const briefRef = document.getElementById('brief-ref');
+            const kontakSec = document.getElementById('kontak-brief');
+            if (item && calcType && briefRef) {
+              calcType.value = item.refType;
+              briefRef.value = `Mirip ${item.title}`;
+              if (typeof updateEstimator === 'function') updateEstimator();
+              if (kontakSec) kontakSec.scrollIntoView({ behavior: 'smooth' });
             }
           }
         }
@@ -2019,20 +2176,23 @@
 
       document.addEventListener('keydown', e => {
         if (e.key === 'Escape') {
-          if (!portfolioModal.classList.contains('hidden')) closePortfolioModal();
-          if (!videoModal.classList.contains('hidden')) closeVideoModal();
+          closePortfolioModal();
+          closeVideoModal();
         }
       });
 
       // 8. Accordion FAQ
-      document.getElementById('faq-list').addEventListener('click', e => {
-        const btn = e.target.closest('.faq-toggle');
-        if (!btn) return;
-        const item = btn.closest('.faq-item');
-        const wasOpen = item.classList.contains('open');
-        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
-        if (!wasOpen) item.classList.add('open');
-      });
+      const faqList = document.getElementById('faq-list');
+      if (faqList) {
+        faqList.addEventListener('click', e => {
+          const btn = e.target.closest('.faq-toggle');
+          if (!btn) return;
+          const item = btn.closest('.faq-item');
+          const wasOpen = item.classList.contains('open');
+          document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+          if (!wasOpen) item.classList.add('open');
+        });
+      }
 
       // 9. Kalkulator Estimasi Cepat & Brief WA
       const calcType = document.getElementById('calc-type');
@@ -2048,20 +2208,21 @@
       const formatRp = num => 'Rp ' + num.toLocaleString('id-ID');
 
       const DOMAIN_OPTIONS = {
-        subdomain: { label: 'Subdomain GitHub Pages', cost: 0, note: 'Rp 0 (Gratis)' },
-        myid:      { label: 'Domain .my.id', cost: 35000, note: '+ Rp 35.000/thn' },
-        com:       { label: 'Domain .com', cost: 180000, note: '+ Rp 180.000/thn' },
-        own:       { label: 'Domain Sendiri (Setup DNS)', cost: 0, note: 'Rp 0 (Bantu Setup)' },
-        vps:       { label: 'Hosting cPanel / VPS', cost: 0, note: 'Estimasi terpisah' }
+        subdomain: { cost: 0, note: 'Rp 0 (Gratis)' },
+        myid: { cost: 35000, note: '+ Rp 35.000/thn' },
+        com: { cost: 180000, note: '+ Rp 180.000/thn' },
+        own: { cost: 0, note: 'Rp 0 (Bantu Setup)' },
+        vps: { cost: 0, note: 'Estimasi terpisah' }
       };
 
       const updateEstimator = () => {
+        if (!calcType || !calcPages || !calcDomain || !calcWa || !calcCopy) return;
         const type = calcType.value;
         const pages = parseInt(calcPages.value, 10);
         const domainKey = calcDomain.value;
         const domainInfo = DOMAIN_OPTIONS[domainKey] || DOMAIN_OPTIONS.subdomain;
 
-        let baseMin = 400000, baseMax = 600000, days = '2–4 hari kerja';
+        let baseMin = 550000, baseMax = 650000, days = '2–4 hari kerja';
         if (type === 'umkm') { baseMin = 750000; baseMax = 950000; days = '4–6 hari kerja'; }
         if (type === 'compro') { baseMin = 1500000; baseMax = 1900000; days = '7–10 hari kerja'; }
         if (type === 'custom') { baseMin = 3000000; baseMax = 4500000; days = '14–21+ hari kerja'; }
@@ -2069,12 +2230,12 @@
         if (type === 'umkm') {
           calcWa.checked = true;
           calcWa.disabled = true;
-          calcWaBadge.classList.remove('hidden');
-          calcWaWrap.classList.add('border-emerald-200', 'bg-emerald-50/40');
+          if (calcWaBadge) calcWaBadge.classList.remove('hidden');
+          if (calcWaWrap) calcWaWrap.classList.add('border-emerald-200', 'bg-emerald-50/40');
         } else {
           calcWa.disabled = false;
-          calcWaBadge.classList.add('hidden');
-          calcWaWrap.classList.remove('border-emerald-200', 'bg-emerald-50/40');
+          if (calcWaBadge) calcWaBadge.classList.add('hidden');
+          if (calcWaWrap) calcWaWrap.classList.remove('border-emerald-200', 'bg-emerald-50/40');
         }
 
         if (pages === 3) { baseMin += 200000; baseMax += 300000; }
@@ -2091,43 +2252,52 @@
 
         const totalMin = baseMin + domainCost;
         const totalMax = baseMax + domainCost;
-
-        const priceEl = document.getElementById('est-price');
-        priceEl.textContent = `${formatRp(totalMin)} – ${formatRp(totalMax)}`;
-        priceEl.classList.remove('filter-animate');
-        void priceEl.offsetWidth;
-        priceEl.classList.add('filter-animate');
-        document.getElementById('est-days').textContent = `Estimasi durasi: ${days}`;
-        document.getElementById('bd-base').textContent = `${formatRp(baseMin)} – ${formatRp(baseMax)}`;
-        document.getElementById('bd-domain').textContent = domainNote;
-        document.getElementById('bd-dp').textContent = `± ${formatRp(Math.round(baseMin * 0.5))}`;
+        const estPriceEl = document.getElementById('est-price');
+        if (estPriceEl) {
+          estPriceEl.textContent = `${formatRp(totalMin)} – ${formatRp(totalMax)}`;
+          estPriceEl.classList.remove('filter-animate');
+          void estPriceEl.offsetWidth;
+          estPriceEl.classList.add('filter-animate');
+        }
+        const estDaysEl = document.getElementById('est-days');
+        if (estDaysEl) estDaysEl.textContent = `Estimasi durasi: ${days}`;
+        const bdBase = document.getElementById('bd-base');
+        if (bdBase) bdBase.textContent = `${formatRp(baseMin)} – ${formatRp(baseMax)}`;
+        const bdDomain = document.getElementById('bd-domain');
+        if (bdDomain) bdDomain.textContent = domainNote;
+        const bdDp = document.getElementById('bd-dp');
+        if (bdDp) bdDp.textContent = `± ${formatRp(Math.round(baseMin * 0.5))}`;
       };
 
-      [calcType, calcPages, calcDomain, calcWa, calcCopy].forEach(el => el.addEventListener('change', updateEstimator));
-      document.getElementById('btn-reset-calc').addEventListener('click', () => {
-        if (briefName) briefName.value = '';
-        if (briefBusiness) briefBusiness.value = '';
-        calcType.value = 'umkm';
-        calcPages.value = '1';
-        calcDomain.value = 'subdomain';
-        calcCopy.checked = false;
-        briefRef.value = '';
-        updateEstimator();
-      });
+      [calcType, calcPages, calcDomain, calcWa, calcCopy].filter(Boolean).forEach(el => el.addEventListener('change', updateEstimator));
+
+      const btnResetCalc = document.getElementById('btn-reset-calc');
+      if (btnResetCalc) {
+        btnResetCalc.addEventListener('click', () => {
+          if (briefName) briefName.value = '';
+          if (briefBusiness) briefBusiness.value = '';
+          if (calcType) calcType.value = 'umkm';
+          if (calcPages) calcPages.value = '1';
+          if (calcDomain) calcDomain.value = 'subdomain';
+          if (calcCopy) calcCopy.checked = false;
+          if (briefRef) briefRef.value = '';
+          updateEstimator();
+        });
+      }
       updateEstimator();
 
       const buildBriefText = () => {
-        const typeLabel = calcType.options[calcType.selectedIndex].text;
-        const pagesLabel = calcPages.options[calcPages.selectedIndex].text;
-        const domainLabel = calcDomain.options[calcDomain.selectedIndex].text;
-        const waLabel = calcType.value === 'umkm' ? 'Sudah Termasuk (Rp 0)' : (calcWa.checked ? 'Ya' : 'Tidak');
-        const est = document.getElementById('est-price').textContent;
-        const baseText = document.getElementById('bd-base').textContent;
-        const domainText = document.getElementById('bd-domain').textContent;
-        const dpText = document.getElementById('bd-dp').textContent;
+        const typeLabel = calcType ? calcType.options[calcType.selectedIndex].text : '-';
+        const pagesLabel = calcPages ? calcPages.options[calcPages.selectedIndex].text : '-';
+        const domainLabel = calcDomain ? calcDomain.options[calcDomain.selectedIndex].text : '-';
+        const waLabel = (calcType && calcType.value === 'umkm') ? 'Sudah Termasuk (Rp 0)' : (calcWa && calcWa.checked ? 'Ya' : 'Tidak');
+        const est = (document.getElementById('est-price') || {}).textContent || '-';
+        const baseText = (document.getElementById('bd-base') || {}).textContent || '-';
+        const domainText = (document.getElementById('bd-domain') || {}).textContent || '-';
+        const dpText = (document.getElementById('bd-dp') || {}).textContent || '-';
         const name = briefName ? (briefName.value.trim() || '-') : '-';
         const business = briefBusiness ? (briefBusiness.value.trim() || '-') : '-';
-        const ref = briefRef.value.trim() || '-';
+        const ref = briefRef ? (briefRef.value.trim() || '-') : '-';
         return `Halo ${BRAND_CONFIG.brandName}, saya ingin diskusi brief website:\n` +
                `• Nama: ${name}\n` +
                `• Usaha/Brand: ${business}\n` +
@@ -2135,7 +2305,7 @@
                `• Halaman: ${pagesLabel}\n` +
                `• Opsi Domain/Hosting: ${domainLabel}\n` +
                `• Fitur Order WA/Keranjang: ${waLabel}\n` +
-               `• Bantuan Copywriting: ${calcCopy.checked ? 'Ya' : 'Tidak'}\n` +
+               `• Bantuan Copywriting: ${calcCopy && calcCopy.checked ? 'Ya' : 'Tidak'}\n` +
                `• Referensi/Catatan: ${ref}\n` +
                `• Rincian Jasa: ${baseText}\n` +
                `• Biaya Domain/Hosting: ${domainText}\n` +
@@ -2143,45 +2313,47 @@
                `• Total Estimasi Awal: ${est}`;
       };
 
-      document.getElementById('btn-send-brief').addEventListener('click', () => {
-        window.open(`https://wa.me/${BRAND_CONFIG.whatsappNumber}?text=${encodeURIComponent(buildBriefText())}`, '_blank', 'noopener,noreferrer');
-      });
+      const btnSendBrief = document.getElementById('btn-send-brief');
+      if (btnSendBrief) {
+        btnSendBrief.addEventListener('click', () => {
+          window.open(`https://wa.me/${BRAND_CONFIG.whatsappNumber}?text=${encodeURIComponent(buildBriefText())}`, '_blank', 'noopener,noreferrer');
+        });
+      }
 
       let toastTimer = null;
-      document.getElementById('btn-copy-brief').addEventListener('click', () => {
-        const temp = document.createElement('textarea');
-        temp.value = buildBriefText();
-        document.body.appendChild(temp);
-        temp.select();
-        document.execCommand('copy');
-        document.body.removeChild(temp);
+      const btnCopyBrief = document.getElementById('btn-copy-brief');
+      if (btnCopyBrief) {
+        btnCopyBrief.addEventListener('click', () => {
+          const text = buildBriefText();
+          const showToast = () => {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
+          };
+          const fallbackCopy = () => {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast();
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(showToast).catch(fallbackCopy);
+          } else {
+            fallbackCopy();
+          }
+        });
+      }
 
-        const toast = document.getElementById('toast');
-        toast.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
-      });
-
-      // 10. Scroll Reveal & Counter Beranimasi
+      // 10. Scroll Reveal Observer
       const observer = new IntersectionObserver(entries => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
             entry.target.classList.add('visible');
-            entry.target.querySelectorAll('.js-counter').forEach(counter => {
-              const target = parseInt(counter.getAttribute('data-target'), 10);
-              let current = 0;
-              const step = Math.max(1, Math.ceil(target / 20));
-              const tick = () => {
-                current += step;
-                if (current >= target) {
-                  counter.textContent = target;
-                } else {
-                  counter.textContent = current;
-                  requestAnimationFrame(tick);
-                }
-              };
-              requestAnimationFrame(tick);
-            });
             observer.unobserve(entry.target);
           }
         });
